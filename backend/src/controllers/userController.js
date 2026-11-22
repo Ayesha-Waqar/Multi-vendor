@@ -222,4 +222,137 @@ userRouter.get("/logout", isAuthenticated, catchAsyncErrors(async (req, res, nex
   }
 }))
 
+// ===========================UPDATE USER ===========================
+const updateUserDataHandler = catchAsyncErrors(async (req, res, next) => {
+  try {
+    const { name, email, phoneNumber, password, avatar } = req.body;
+
+    const user = await User.findById(req.user.id).select("+password");
+
+    if (!user) {
+      return next(new ErrorHandler("User does not exist", 404));
+    }
+
+    if (name) user.name = name;
+
+    // Handle phoneNumber safely
+    if (phoneNumber !== undefined && phoneNumber !== null && phoneNumber !== "") {
+      const parsedPhone = Number(String(phoneNumber).replace(/[^0-9]/g, ""));
+      if (!isNaN(parsedPhone)) {
+        user.phoneNumber = parsedPhone;
+      }
+    }
+
+    // If email is changed, ensure it's not already in use by another user
+    if (email && email !== user.email) {
+      const isEmailExist = await User.findOne({ email });
+      if (isEmailExist) {
+        return next(new ErrorHandler("Email is already registered", 400));
+      }
+      user.email = email;
+    }
+
+    // Update password only if user provided a new password
+    if (password && password.trim() !== "") {
+      if (password.length < 4) {
+        return next(
+          new ErrorHandler("Password should be greater than 4 characters", 400)
+        );
+      }
+      user.password = password;
+    }
+
+    // Update avatar if provided (base64 string)
+    if (avatar && avatar !== "" && !avatar.startsWith("http")) {
+      // Delete old avatar from Cloudinary if it exists
+      if (user.avatar && user.avatar.public_id) {
+        try {
+          await cloudinary.uploader.destroy(user.avatar.public_id);
+        } catch (cloudErr) {
+          console.error("Error deleting old avatar:", cloudErr);
+        }
+      }
+
+      // Upload new avatar
+      const myCloud = await cloudinary.uploader.upload(avatar, {
+        folder: "avatars",
+        width: 150,
+        crop: "scale",
+      });
+
+      user.avatar = {
+        public_id: myCloud.public_id,
+        url: myCloud.secure_url,
+      };
+    }
+
+    await user.save();
+
+    // Don't leak hashed password
+    user.password = undefined;
+
+    res.status(200).json({
+      success: true,
+      message: "Profile updated successfully", 
+      user,
+    });
+  } catch (error) {
+    console.error("Error updating user:", error);
+    return next(new ErrorHandler(error.message, 500));
+  }
+});
+
+userRouter.route("/update-user").post(isAuthenticated, updateUserDataHandler).put(isAuthenticated, updateUserDataHandler);
+
+// ===========================UPDATE USER AVATAR ===========================
+userRouter.put(
+  "/update-avatar",
+  isAuthenticated,
+  catchAsyncErrors(async (req, res, next) => {
+    try {
+      const { avatar } = req.body;
+
+      if (!avatar) {
+        return next(new ErrorHandler("Please select an avatar image", 400));
+      }
+
+      const user = await User.findById(req.user.id);
+      if (!user) {
+        return next(new ErrorHandler("User does not exist", 404));
+      }
+
+      // Delete old avatar from Cloudinary
+      if (user.avatar && user.avatar.public_id) {
+        try {
+          await cloudinary.uploader.destroy(user.avatar.public_id);
+        } catch (cloudErr) {
+          console.error("Error deleting old avatar:", cloudErr);
+        }
+      }
+
+      // Upload new avatar
+      const myCloud = await cloudinary.uploader.upload(avatar, {
+        folder: "avatars",
+        width: 150,
+        crop: "scale",
+      });
+
+      user.avatar = {
+        public_id: myCloud.public_id,
+        url: myCloud.secure_url,
+      };
+
+      await user.save();
+
+      res.status(200).json({
+        success: true,
+        message: "Avatar updated successfully",
+        user,
+      });
+    } catch (error) {
+      return next(new ErrorHandler(error.message, 500));
+    }
+  })
+);
+
 module.exports = userRouter;

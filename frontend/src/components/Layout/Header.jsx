@@ -168,8 +168,8 @@ const Header = ({ activeHeading }) => {
               {isAuthenticated ? (
                 <Link to="/profile">
                   <img
-                    src={user?.avatar?.url}
-                    alt={user?.name}
+                    src={user?.avatar?.url || "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?semt=ais_hybrid&w=740&q=80"}
+                    alt={user?.name || "Profile"}
                     className="w-9 h-9 rounded-full object-cover border-2 border-pink-400"
                   />
                 </Link>
@@ -315,8 +315,8 @@ const Header = ({ activeHeading }) => {
             {isAuthenticated ? (
               <Link to="/profile">
                 <img
-                  src={user?.avatar?.url}
-                  alt={user?.name}
+                  src={user?.avatar?.url || "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?semt=ais_hybrid&w=740&q=80"}
+                  alt={user?.name || "Profile"}
                   className="w-10 h-10 rounded-full object-cover border-2 border-pink-400"
                 />
               </Link>

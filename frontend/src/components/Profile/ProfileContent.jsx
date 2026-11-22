@@ -1,139 +1,182 @@
-import React, { useState } from "react";
+import { useState, useRef } from "react";
 import { AiOutlineCamera, AiOutlineArrowRight, AiOutlineDelete, AiOutlinePlus } from "react-icons/ai";
-import { HiChevronLeft, HiChevronRight } from "react-icons/hi";
 import { FiLogOut } from "react-icons/fi";
-import { MdOutlineTrackChanges } from "react-icons/md"
-import { useSelector } from "react-redux";
+import { MdOutlineTrackChanges } from "react-icons/md";
+import { useDispatch, useSelector } from "react-redux";
 import { DataGrid } from "@mui/x-data-grid";
 import { Link, useNavigate } from "react-router-dom";
 import { server } from "../../server";
-import axios from "axios"
+import axios from "axios";
 import toast from 'react-hot-toast';
-import { Navigate } from 'react-router-dom';
+import { updateUser } from "../../redux/actions/user";
 
-const ProfileContent = ({ active }) => {
-
-  const navigate= useNavigate();
-  const { user } = useSelector((state) => state.user);
-
+const ProfileInfo = ({ user }) => {
   const [name, setName] = useState(user?.name || "");
   const [email, setEmail] = useState(user?.email || "");
   const [phone, setPhone] = useState(user?.phoneNumber || "");
-  const [zipCode, setZipCode] = useState(user?.zipCode || "");
-  const [address1, setAddress1] = useState(user?.address1 || "");
-  const [address2, setAddress2] = useState(user?.address2 || "");
+  const [password, setPassword] = useState("");
+  const [avatar, setAvatar] = useState(null);
+  const [avatarPreview, setAvatarPreview] = useState(user?.avatar?.url || "");
+  const fileInputRef = useRef(null);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // console.log({ name, email, phone, zipCode, address1, address2 });
+  const dispatch = useDispatch();
+  const { loading } = useSelector((state) => state.user);
+
+  const handleFileInput = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("File is too large. Max size is 5MB.");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (reader.readyState === 2) {
+        setAvatar(reader.result);
+        setAvatarPreview(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
-  const handleLogout=async()=>{
-    try{
-      // console.log("try")
-     const {data}=await axios.get(`${server}/user/logout` , {withCredentials : true})
-     if(data.success){
-       toast.success("User loggedOut in successfully");
-     }
-     window.location.reload(true)
-    navigate("/login");
-    
-  } catch (err) {
-    console.log("logout")
-    toast.error(err.response?.data?.message || "Something went wrong");
-  }
-  }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await dispatch(
+        updateUser({
+          email,
+          name,
+          phoneNumber: phone,
+          password: password || undefined,
+          avatar: avatar || undefined,
+        })
+      );
+      setAvatar(null);
+      setPassword("");
+    } catch (err) {
+      console.log("error", err);
+    }
+  };
+
+  return (
+    <div>
+      <h2 className="text-2xl font-semibold mb-8">Profile Information</h2>
+
+      {/* Avatar */}
+      <div className="flex justify-center mb-8">
+        <div className="relative">
+          <img
+            src={
+              avatarPreview ||
+              user?.avatar?.url ||
+              "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?semt=ais_hybrid&w=740&q=80"
+            }
+            alt="Profile"
+            className="w-28 h-28 rounded-full object-cover border-4 border-pink-200"
+          />
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="absolute bottom-0 right-0 bg-pink-500 hover:bg-pink-600 text-white p-2.5 rounded-full transition shadow-md cursor-pointer"
+            title="Change profile photo"
+          >
+            <AiOutlineCamera size={18} />
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleFileInput}
+            className="hidden"
+          />
+        </div>
+      </div>
+
+      <form onSubmit={handleSubmit}>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label className="font-medium text-gray-700">Full Name</label>
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
+            />
+          </div>
+
+          <div>
+            <label className="font-medium text-gray-700">Email</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
+            />
+          </div>
+
+          <div>
+            <label className="font-medium text-gray-700">Phone Number</label>
+            <input
+              type="text"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
+            />
+          </div>
+
+          <div>
+            <label className="font-medium text-gray-700">
+              Password <span className="text-gray-400 text-xs">(optional)</span>
+            </label>
+            <input
+              type="password"
+              value={password}
+              placeholder="Enter new password to change"
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
+            />
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className={`mt-8 bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-lg transition font-medium ${
+            loading ? "opacity-70 cursor-not-allowed" : ""
+          }`}
+        >
+          {loading ? "Saving Changes..." : "Save Changes"}
+        </button>
+      </form>
+    </div>
+  );
+};
+
+const ProfileContent = ({ active }) => {
+  const navigate = useNavigate();
+  const { user } = useSelector((state) => state.user);
+
+  const handleLogout = async () => {
+    try {
+      const { data } = await axios.get(`${server}/user/logout`, { withCredentials: true });
+      if (data.success) {
+        toast.success("User logged out successfully");
+      }
+      window.location.reload(true);
+      navigate("/login");
+    } catch (err) {
+      console.log("logout", err);
+      toast.error(err.response?.data?.message || "Something went wrong");
+    }
+  };
+
   return (
     <>
       {/* PROFILE */}
       {active === 1 && (
-        <div>
-          <h2 className="text-2xl font-semibold mb-8">Profile Information</h2>
-
-          <div className="flex justify-center mb-8">
-            <div className="relative">
-              <img
-                src={user?.avatar?.url || "https://via.placeholder.com/120"}
-                alt=""
-                className="w-28 h-28 rounded-full object-cover border-4 border-pink-200"
-              />
-              <button className="absolute bottom-0 right-0 bg-pink-500 text-white p-2 rounded-full">
-                <AiOutlineCamera size={18} />
-              </button>
-            </div>
-          </div>
-
-          <form onSubmit={handleSubmit}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div>
-                <label className="font-medium text-gray-700">Full Name</label>
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
-                />
-              </div>
-
-              <div>
-                <label className="font-medium text-gray-700">Email</label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
-                />
-              </div>
-
-              <div>
-                <label className="font-medium text-gray-700">Phone Number</label>
-                <input
-                  type="text"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
-                />
-              </div>
-
-              <div>
-                <label className="font-medium text-gray-700">Zip Code</label>
-                <input
-                  type="text"
-                  value={zipCode}
-                  onChange={(e) => setZipCode(e.target.value)}
-                  className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
-                />
-              </div>
-
-              <div className="md:col-span-2">
-                <label className="font-medium text-gray-700">Address Line 1</label>
-                <input
-                  type="text"
-                  value={address1}
-                  onChange={(e) => setAddress1(e.target.value)}
-                  className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
-                />
-              </div>
-
-              <div className="md:col-span-2">
-                <label className="font-medium text-gray-700">Address Line 2</label>
-                <input
-                  type="text"
-                  value={address2}
-                  onChange={(e) => setAddress2(e.target.value)}
-                  className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
-                />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              className="mt-8 bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-lg transition"
-            >
-              Save Changes
-            </button>
-          </form>
-        </div>
+        <ProfileInfo key={user?._id || user?.email || "profile-info"} user={user} />
       )}
 
       {/* ORDERS */}

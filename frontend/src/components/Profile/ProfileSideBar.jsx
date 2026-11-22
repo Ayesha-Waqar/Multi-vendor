@@ -29,7 +29,6 @@ const ProfileSideBar = ({ active, setActive, openSidebar, setOpenSidebar }) => {
       action: () => navigate("/inbox"),
     },
     { id: 5, title: "Track Order", icon: <MdOutlineTrackChanges size={22} /> },
-    { id: 6, title: "Payment Methods", icon: <AiOutlineCreditCard size={22} /> },
     { id: 7, title: "Address", icon: <TbAddressBook size={22} /> },
     { id: 8, title: "Log out", icon: <AiOutlineLogout size={22} /> },
   ];
