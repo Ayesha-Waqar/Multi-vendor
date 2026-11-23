@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { AiOutlineCamera, AiOutlineArrowRight, AiOutlineDelete, AiOutlinePlus } from "react-icons/ai";
+import { AiOutlineCamera, AiOutlineArrowRight, AiOutlineDelete, AiOutlinePlus, AiOutlineClose } from "react-icons/ai";
 import { FiLogOut } from "react-icons/fi";
 import { MdOutlineTrackChanges } from "react-icons/md";
 import { useDispatch, useSelector } from "react-redux";
@@ -8,7 +8,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { server } from "../../server";
 import axios from "axios";
 import toast from 'react-hot-toast';
-import { updateUser } from "../../redux/actions/user";
+import { updateUser, updateUserAddress, deleteUserAddress } from "../../redux/actions/user";
 
 const ProfileInfo = ({ user }) => {
   const [name, setName] = useState(user?.name || "");
@@ -143,9 +143,8 @@ const ProfileInfo = ({ user }) => {
         <button
           type="submit"
           disabled={loading}
-          className={`mt-8 bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-lg transition font-medium ${
-            loading ? "opacity-70 cursor-not-allowed" : ""
-          }`}
+          className={`mt-8 bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-lg transition font-medium ${loading ? "opacity-70 cursor-not-allowed" : ""
+            }`}
         >
           {loading ? "Saving Changes..." : "Save Changes"}
         </button>
@@ -804,59 +803,301 @@ const PaymentMethods = ({ user }) => {
   );
 };
 
+
+
 const Address = ({ user }) => {
+  const dispatch = useDispatch();
+  const { loading } = useSelector((state) => state.user);
+
+  const addressTypeData = [{ name: "default" }, { name: "home" }, { name: "office" }];
+
+  const inputClass =
+    "w-full border border-gray-300 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition";
+  const labelClass = "block text-sm font-medium text-gray-700 mb-1.5";
+
+  const [open, setOpen] = useState(false);
+  const [country, setCountry] = useState("");
+  const [city, setCity] = useState("");
+  const [zipCode, setZipCode] = useState("");
+  const [address1, setAddress1] = useState("");
+  const [address2, setAddress2] = useState("");
+  const [addressType, setAddressType] = useState("");
+
+  const resetForm = () => {
+    setCountry("");
+    setCity("");
+    setZipCode("");
+    setAddress1("");
+    setAddress2("");
+    setAddressType("");
+  };
+
+  const closeForm = () => {
+    setOpen(false);
+    resetForm();
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const addressData = {
+        country,
+        city,
+        zipCode,
+        address1,
+        address2,
+        addressType,
+      };
+
+      await dispatch(updateUserAddress(addressData));
+      closeForm();
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  const handleDeleteAddress = async (addressId) => {
+    try {
+      await dispatch(deleteUserAddress(addressId));
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  const getTypeBadgeColor = (type) => {
+    switch (type) {
+      case "home":
+        return "bg-green-100 text-green-700";
+      case "office":
+        return "bg-blue-100 text-blue-700";
+      default:
+        return "bg-pink-100 text-pink-700";
+    }
+  };
+
   return (
-    <div className="w-full bg-white rounded-2xl shadow-lg border border-pink-100 p-6">
-
+    <div className="w-full bg-white rounded-2xl shadow-lg border border-pink-100 p-4 sm:p-6">
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-2xl font-bold text-black">
-          My Addresses
-        </h1>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6 sm:mb-8">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold text-black">My Addresses</h1>
+          <p className="text-sm text-gray-500 mt-1">
+            {user?.addresses?.length || 0} saved address{user?.addresses?.length !== 1 ? "es" : ""}
+          </p>
+        </div>
 
-        <button className="flex items-center gap-2 bg-gradient-to-r from-pink-500 to-blue-500 text-white px-5 py-2.5 rounded-xl font-medium shadow-md hover:scale-105 transition-all duration-300">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="flex items-center justify-center gap-2 w-full sm:w-auto bg-pink-400 text-white px-5 py-2.5 rounded-xl font-medium shadow-md hover:bg-pink-500 active:scale-95 transition-all duration-300"
+        >
           <AiOutlinePlus />
           Add New
         </button>
       </div>
 
-      {/* Address Card */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 rounded-2xl border border-pink-100 bg-gradient-to-r from-pink-50 via-white to-blue-50 p-6 shadow-sm hover:shadow-lg transition-all duration-300">
+      {/* Add Address Modal */}
+      {open && (
+        <div
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4"
+          onClick={closeForm}
+        >
+          <div
+            className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-white rounded-t-2xl sm:rounded-2xl shadow-xl p-4 sm:p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-5 sm:mb-6">
+              <h2 className="text-lg sm:text-2xl font-semibold text-gray-800">
+                Add New Address
+              </h2>
+              <button
+                type="button"
+                onClick={closeForm}
+                aria-label="Close"
+                className="w-9 h-9 flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 transition"
+              >
+                <AiOutlineClose size={18} />
+              </button>
+            </div>
 
-        {/* User Info */}
-        <div>
-          <h3 className="text-xl font-bold text-black">
-            {user?.name}
-          </h3>
+            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+              {/* Country & City */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className={labelClass}>Country</label>
+                  <input
+                    type="text"
+                    placeholder="Enter country"
+                    value={country}
+                    onChange={(e) => setCountry(e.target.value)}
+                    className={inputClass}
+                    required
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>City</label>
+                  <input
+                    type="text"
+                    placeholder="Enter city"
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    className={inputClass}
+                    required
+                  />
+                </div>
+              </div>
 
-          <span className="inline-block mt-2 px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-semibold">
-            Default Address
-          </span>
+              {/* Zip Code & Address Type */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className={labelClass}>Zip Code</label>
+                  <input
+                    type="text"
+                    placeholder="Enter zip code"
+                    value={zipCode}
+                    onChange={(e) => setZipCode(e.target.value)}
+                    className={inputClass}
+                    required
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>Address Type</label>
+                  <select
+                    value={addressType}
+                    onChange={(e) => setAddressType(e.target.value)}
+                    className={`${inputClass} capitalize bg-white`}
+                    required
+                  >
+                    <option value="" disabled>
+                      Select address type
+                    </option>
+                    {addressTypeData.map((item) => (
+                      <option key={item.name} value={item.name}>
+                        {item.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* Address 1 */}
+              <div>
+                <label className={labelClass}>Address Line 1</label>
+                <input
+                  type="text"
+                  placeholder="House number, street name"
+                  value={address1}
+                  onChange={(e) => setAddress1(e.target.value)}
+                  className={inputClass}
+                  required
+                />
+              </div>
+
+              {/* Address 2 */}
+              <div>
+                <label className={labelClass}>Address Line 2 (Optional)</label>
+                <input
+                  type="text"
+                  placeholder="Apartment, suite, landmark"
+                  value={address2}
+                  onChange={(e) => setAddress2(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+
+              {/* Actions */}
+              <div className="flex flex-col-reverse sm:flex-row gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={closeForm}
+                  className="w-full sm:w-1/3 border border-gray-300 text-gray-700 font-semibold py-2.5 sm:py-3 rounded-lg hover:bg-gray-50 transition"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className={`w-full sm:flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 sm:py-3 rounded-lg transition duration-300 ${
+                    loading ? "opacity-70 cursor-not-allowed" : ""
+                  }`}
+                >
+                  {loading ? "Saving..." : "Save Address"}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
+      )}
 
-        {/* Address Details */}
-        <div className="flex-1">
-          <p className="text-gray-700 font-medium">
-            📍 134 B Block, Edinburgh, London
-          </p>
+      {/* Dynamic Address Cards */}
+      <div className="space-y-4">
+        {user?.addresses && user.addresses.length > 0 ? (
+          user.addresses.map((addr) => (
+            <div
+              key={addr._id}
+              className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 rounded-2xl border border-pink-100 bg-gradient-to-r from-pink-50 via-white to-blue-50 p-4 sm:p-6 shadow-sm hover:shadow-lg transition-shadow duration-300"
+            >
+              {/* User Info & Type Badge */}
+              <div className="min-w-0 sm:w-40 lg:w-48 shrink-0">
+                <h3 className="text-lg sm:text-xl font-bold text-black break-words">
+                  {user?.name}
+                </h3>
+                <span
+                  className={`inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold capitalize ${getTypeBadgeColor(
+                    addr.addressType
+                  )}`}
+                >
+                  {addr.addressType || "Other"}
+                </span>
+              </div>
 
-          <p className="text-blue-700 font-semibold mt-2">
-            📞 +92 394 669018
-          </p>
-        </div>
+              {/* Address Details */}
+              <div className="flex-1 min-w-0">
+                <p className="text-gray-700 font-medium text-sm sm:text-base break-words">
+                  📍 {addr.address1}
+                  {addr.address2 ? `, ${addr.address2}` : ""}
+                </p>
+                <p className="text-gray-600 text-sm mt-1 break-words">
+                  {addr.city}
+                  {addr.state ? `, ${addr.state}` : ""}
+                  {addr.zipCode ? ` - ${addr.zipCode}` : ""}
+                </p>
+                <p className="text-blue-700 font-semibold text-sm sm:text-base mt-1 break-words">
+                  🌍 {addr.country}
+                </p>
+                {user?.phoneNumber && (
+                  <p className="text-gray-500 text-sm mt-1">
+                    📞 {user.phoneNumber}
+                  </p>
+                )}
+              </div>
 
-        {/* Delete Button */}
-        <button className="w-12 h-12 rounded-full bg-red-100 text-red-600 hover:bg-red-600 hover:text-white transition-all duration-300 flex items-center justify-center shadow-sm">
-          <AiOutlineDelete size={22} />
-        </button>
-
+              {/* Delete Button */}
+              <button
+                type="button"
+                aria-label="Delete address"
+                onClick={() => handleDeleteAddress(addr._id)}
+                disabled={loading}
+                className="self-end sm:self-center shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-red-100 text-red-600 hover:bg-red-600 hover:text-white transition-all duration-300 flex items-center justify-center shadow-sm disabled:opacity-50"
+              >
+                <AiOutlineDelete size={20} />
+              </button>
+            </div>
+          ))
+        ) : (
+          <div className="text-center py-12 rounded-2xl border border-dashed border-pink-200 bg-pink-50/50">
+            <p className="text-gray-400 text-lg font-medium">No addresses saved yet</p>
+            <p className="text-gray-400 text-sm mt-1">
+              Click "Add New" to save your first address
+            </p>
+          </div>
+        )}
       </div>
-
     </div>
   );
 };
 
-const Logout = ({handleLogout}) => {
+const Logout = ({ handleLogout }) => {
   return (
     <div className="w-full bg-white rounded-2xl shadow-md border border-pink-100 p-6">
       <h2 className="text-2xl font-bold text-black mb-2">

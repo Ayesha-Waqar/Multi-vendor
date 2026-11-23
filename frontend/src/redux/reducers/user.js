@@ -42,7 +42,39 @@ export const userReducer = createReducer(initialState, (builder) => {
     .addCase("UpdateUserFail", (state, action) => {
       state.loading = false;
       state.error = action.payload;
-    });
+    })
+
+    //update user address
+    .addCase("UpdateUserAddressRequest", (state) => {
+      state.addressloading = true;
+    })
+    .addCase("UpdateUserAddressSuccess", (state, action) => {
+      state.addressloading = false;
+      state.user = action.payload;
+      state.isAuthenticated = true;
+      state.error = null;
+    })
+    .addCase("UpdateUserAddressFail", (state, action) => {
+      state.addressloading = false;
+      state.error = action.payload;
+    })
+
+    //delete user address
+    .addCase("DeleteUserAddressRequest", (state) => {
+      state.deleteaddressloading = true;
+    })
+    .addCase("DeleteUserAddressSuccess", (state, action) => {
+      state.deleteaddressloading = false;
+      state.user = action.payload;
+      state.isAuthenticated = true;
+      state.error = null;
+    })
+    .addCase("DeleteUserAddressFail", (state, action) => {
+      state.deleteaddressloading = false;
+      state.error = action.payload;
+    })
+
+    
 });
 
 export default userReducer;

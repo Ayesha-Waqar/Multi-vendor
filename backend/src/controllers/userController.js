@@ -293,7 +293,7 @@ const updateUserDataHandler = catchAsyncErrors(async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      message: "Profile updated successfully", 
+      message: "Profile updated successfully",
       user,
     });
   } catch (error) {
@@ -352,6 +352,118 @@ userRouter.put(
     } catch (error) {
       return next(new ErrorHandler(error.message, 500));
     }
+  })
+);
+
+// ===========================UPDATE USER ADDRESS ===========================
+userRouter.put(
+  "/update-user-addresses",
+  isAuthenticated,
+  catchAsyncErrors(async (req, res, next) => {
+
+    const user = await User.findById(req.user.id);
+
+    if (!user) {
+      return next(new ErrorHandler("User does not exist", 404));
+    }
+
+    const {
+      _id,
+      country,
+      city,
+      zipCode,
+      address1,
+      address2,
+      addressType
+    } = req.body;
+
+    // Check if address already exists by ID
+    const existsAddress = user.addresses.find(
+      (address) => address._id.toString() === _id
+    );
+
+    // Check duplicate address type
+    const sameTypeAddress = user.addresses.find(
+      (address) =>
+        address.addressType === addressType &&
+        address._id.toString() !== _id
+    );
+
+    if (sameTypeAddress) {
+      return next(
+        new ErrorHandler(
+          `${addressType} address already exists`,
+          400
+        )
+      );
+    }
+    // Update existing address
+    if (existsAddress) {
+
+      Object.assign(existsAddress, {
+        country,
+        city,
+        zipCode,
+        address1,
+        address2,
+        addressType
+      })
+
+    }
+    // Add new address
+    else {
+      user.addresses.push({
+        country,
+        city,
+        zipCode,
+        address1,
+        address2,
+        addressType
+      });
+    }
+    // console.log("Request Body:", req.body);
+
+    // console.log("Addresses Before Save:", user.addresses);
+
+    await user.save();
+
+    // console.log("Addresses After Save:", user.addresses);
+
+    res.status(200).json({
+      success: true,
+      message: existsAddress
+        ? "Address updated successfully"
+        : "Address added successfully",
+      user
+    });
+
+  })
+);
+
+// ===========================DELETE USER ADDRESS ===========================
+userRouter.delete(
+  "/delete-user-address/:id",
+  isAuthenticated,
+  catchAsyncErrors(async (req, res, next) => {
+    const user = await User.findById(req.user.id);
+
+    if (!user) {
+      return next(new ErrorHandler("User does not exist", 404));
+    }
+
+    const addressId = req.params.id;
+
+    user.addresses = user.addresses.filter(
+      (address) => address._id.toString() !== addressId
+    );
+
+    await user.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Address deleted successfully",
+      user,
+    });
   })
 );
 
