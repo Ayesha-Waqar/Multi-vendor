@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { RxPerson } from "react-icons/rx";
+import { MdOutlinePassword } from 'react-icons/md';
 import {
   HiOutlineReceiptRefund,
   HiOutlineShoppingBag,
@@ -29,6 +30,7 @@ const ProfileSideBar = ({ active, setActive, openSidebar, setOpenSidebar }) => {
       action: () => navigate("/inbox"),
     },
     { id: 5, title: "Track Order", icon: <MdOutlineTrackChanges size={22} /> },
+    { id: 6, title:"Update Password", icon: <MdOutlinePassword size={22} /> },
     { id: 7, title: "Address", icon: <TbAddressBook size={22} /> },
     { id: 8, title: "Log out", icon: <AiOutlineLogout size={22} /> },
   ];

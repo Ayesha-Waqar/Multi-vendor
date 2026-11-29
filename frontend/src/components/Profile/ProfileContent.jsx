@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { AiOutlineCamera, AiOutlineArrowRight, AiOutlineDelete, AiOutlinePlus, AiOutlineClose } from "react-icons/ai";
 import { FiLogOut } from "react-icons/fi";
+import { FaEye, FaEyeSlash, FaLock } from "react-icons/fa";
 import { MdOutlineTrackChanges } from "react-icons/md";
 import { useDispatch, useSelector } from "react-redux";
 import { DataGrid } from "@mui/x-data-grid";
@@ -195,7 +196,7 @@ const ProfileContent = ({ active }) => {
 
       {/* Payment mothods */}
       {active === 6 && (
-        <PaymentMethods user={user} />
+        <UpdatePassword user={user} />
       )}
 
       {/* User Address */}
@@ -744,66 +745,150 @@ const TrackOrders = () => {
   );
 }
 
-const PaymentMethods = ({ user }) => {
+const UpdatePassword = ({ user }) => {
+  const [formData, setFormData] = useState({
+    oldPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  });
+
+  const [showPassword, setShowPassword] = useState({
+    old: false,
+    new: false,
+    confirm: false,
+  });
+
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (formData.newPassword !== formData.confirmPassword) {
+      return toast.error("Passwords do not match!");
+    }
+
+    if (formData.newPassword.length < 8) {
+      return toast.error("Password must be at least 8 characters!");
+    }
+
+    if (formData.oldPassword === formData.newPassword) {
+      return toast.error("New password must be different from old password!");
+    }
+
+    try {
+      setLoading(true);
+
+      const { data } = await axios.put(
+        `${server}/user/update-user-password`,
+        {
+          oldPassword: formData.oldPassword,
+          newPassword: formData.newPassword,
+        },
+        { withCredentials: true }
+      );
+
+      toast.success(data.message || "Password updated successfully!");
+
+      setFormData({
+        oldPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
+
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message || "Failed to update password!"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const passwordFields = [
+    { label: "Old Password", name: "oldPassword", key: "old" },
+    { label: "New Password", name: "newPassword", key: "new" },
+    {
+      label: "Confirm New Password",
+      name: "confirmPassword",
+      key: "confirm",
+    },
+  ];
+
   return (
     <div className="w-full bg-white rounded-2xl shadow-md border border-pink-100 p-6">
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="mb-8">
         <h1 className="text-2xl font-bold text-black">
-          Payment Methods
+          Update Password
         </h1>
 
-        <button className="flex items-center gap-2 bg-gradient-to-r from-pink-500 to-blue-500 text-white px-4 py-2 rounded-lg font-medium hover:opacity-90 transition">
-          <AiOutlinePlus />
-          Add New
-        </button>
+        <p className="text-sm text-gray-500 mt-1">
+          Change your account password securely.
+        </p>
       </div>
 
-      {/* Card */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 bg-gradient-to-r from-pink-50 to-blue-50 border border-pink-100 rounded-xl p-5">
+      <form onSubmit={handleSubmit} className="max-w-xl space-y-6">
 
-        {/* Left */}
-        <div className="flex items-center gap-4">
-          <img
-            src="https://i.pinimg.com/1200x/03/3e/df/033edf77c44a4befc165cce011c42ccc.jpg"
-            alt="Visa Card"
-            className="w-32 h-20 object-contain"
-          />
+        {passwordFields.map((field) => (
+          <div key={field.name}>
 
-          <div>
-            <h5 className="text-lg font-semibold text-black">
-              {user?.name}
-            </h5>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              {field.label}
+            </label>
 
-            <p className="text-gray-500 text-sm">
-              Visa Debit Card
-            </p>
+            <div className="relative">
+
+              <FaLock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+
+              <input
+                type={showPassword[field.key] ? "text" : "password"}
+                name={field.name}
+                value={formData[field.name]}
+                onChange={handleChange}
+                placeholder={`Enter ${field.label.toLowerCase()}`}
+                required
+                minLength={field.key !== "old" ? 8 : undefined}
+                className="w-full border border-gray-300 rounded-lg py-3 pl-10 pr-12 outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-100 transition"
+              />
+
+              <button
+                type="button"
+                onClick={() =>
+                  setShowPassword((prev) => ({
+                    ...prev,
+                    [field.key]: !prev[field.key],
+                  }))
+                }
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-pink-500"
+              >
+                {showPassword[field.key] ? <FaEyeSlash /> : <FaEye />}
+              </button>
+
+            </div>
           </div>
-        </div>
+        ))}
 
-        {/* Middle */}
-        <div className="space-y-1">
-          <h6 className="text-lg font-semibold tracking-widest text-blue-700">
-            **** **** **** 1234
-          </h6>
-
-          <p className="text-gray-500 text-sm">
-            Expires: 08/2028
-          </p>
-        </div>
-
-        {/* Right */}
-        <button className="w-11 h-11 rounded-full bg-red-100 text-red-600 hover:bg-red-600 hover:text-white transition flex items-center justify-center">
-          <AiOutlineDelete size={22} />
+        {/* Submit Button */}
+        <button
+          type="submit"
+          disabled={loading}
+          className="bg-pink-500 hover:bg-pink-600 disabled:bg-pink-300 disabled:cursor-not-allowed text-white font-semibold px-8 py-3 rounded-lg transition duration-300 shadow-sm"
+        >
+          {loading ? "Updating..." : "Update Password"}
         </button>
 
-      </div>
+      </form>
     </div>
   );
 };
-
-
 
 const Address = ({ user }) => {
   const dispatch = useDispatch();
@@ -1039,22 +1124,23 @@ const Address = ({ user }) => {
             >
               {/* User Info & Type Badge */}
               <div className="min-w-0 sm:w-40 lg:w-48 shrink-0">
-                <h3 className="text-lg sm:text-xl font-bold text-black break-words">
+                {/* <h3 className="text-lg sm:text-xl font-bold text-black break-words">
                   {user?.name}
-                </h3>
-                <span
+                   {addr.addressType || "Other"}
+                </h3> */}
+                <h1
                   className={`inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold capitalize ${getTypeBadgeColor(
                     addr.addressType
                   )}`}
                 >
                   {addr.addressType || "Other"}
-                </span>
+                </h1>
               </div>
 
               {/* Address Details */}
               <div className="flex-1 min-w-0">
                 <p className="text-gray-700 font-medium text-sm sm:text-base break-words">
-                  📍 {addr.address1}
+                   {addr.address1}
                   {addr.address2 ? `, ${addr.address2}` : ""}
                 </p>
                 <p className="text-gray-600 text-sm mt-1 break-words">
@@ -1063,11 +1149,11 @@ const Address = ({ user }) => {
                   {addr.zipCode ? ` - ${addr.zipCode}` : ""}
                 </p>
                 <p className="text-blue-700 font-semibold text-sm sm:text-base mt-1 break-words">
-                  🌍 {addr.country}
+                   {addr.country}
                 </p>
                 {user?.phoneNumber && (
                   <p className="text-gray-500 text-sm mt-1">
-                    📞 {user.phoneNumber}
+                     {user.phoneNumber}
                   </p>
                 )}
               </div>

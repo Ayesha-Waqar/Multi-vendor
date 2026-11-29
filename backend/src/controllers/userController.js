@@ -467,4 +467,54 @@ userRouter.delete(
   })
 );
 
+// ========update user password =========================
+userRouter.put(
+  "/update-user-password",
+  isAuthenticated,
+  catchAsyncErrors(async (req, res, next) => {
+
+    // Find user and include password field
+    const user = await User.findById(req.user.id).select("+password");
+
+    if (!user) {
+      return next(new ErrorHandler("User does not exist", 404));
+    }
+
+    const { oldPassword, newPassword } = req.body;
+
+    // Check required fields
+    if (!oldPassword || !newPassword) {
+      return next(
+        new ErrorHandler("Please provide old and new password", 400)
+      );
+    }
+
+    // Check new password length
+    if (newPassword.length < 8) {
+      return next(
+        new ErrorHandler("Password must be at least 8 characters", 400)
+      );
+    }
+
+    // Compare old password
+    const isPasswordMatched = await user.comparePassword(oldPassword);
+
+    if (!isPasswordMatched) {
+      return next(
+        new ErrorHandler("Old password is incorrect", 400)
+      );
+    }
+
+    // Update password
+    user.password = newPassword;
+
+    await user.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Password updated successfully",
+    });
+
+  })
+);
 module.exports = userRouter;
