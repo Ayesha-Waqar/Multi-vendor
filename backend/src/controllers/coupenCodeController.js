@@ -73,4 +73,17 @@ coupenCodeRouter.get("/delete-shop-coupen/:id" , isSeller ,catchAsyncErrors(asyn
 
 }))
 
+//get coupen code value by its name
+coupenCodeRouter.get("/get-coupen-value/:name", catchAsyncErrors(async (req, res, next) => {
+    try {
+        const coupenCode = await Coupens.findOne({ name: req.params.name });
+        res.status(200).json({
+            success: true,
+            coupenCode,
+        });
+    } catch (error) {
+        return next(new ErrorHandler(error.message, 500));
+    }
+}));
+
 module.exports = coupenCodeRouter

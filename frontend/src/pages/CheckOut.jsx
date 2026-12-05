@@ -1,9 +1,15 @@
-import React from 'react'
+import Header from "../components/Layout/Header";
+import Footer from "../components/Layout/Footer";
+import Checkout from "../components/checkout/checkout";
 
 const CheckOut = () => {
   return (
-    <div>CheckOut</div>
-  )
-}
+    <div>
+      <Header />
+      <Checkout />
+      <Footer />
+    </div>
+  );
+};
 
-export default CheckOut
+export default CheckOut;
