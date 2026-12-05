@@ -20,6 +20,8 @@ const cors = require("cors");
 const productRouter = require("./controllers/productController");
 const eventRouter = require("./controllers/eventController");
 const coupenCodeRouter = require("./controllers/coupenCodeController");
+const paymentRouter = require("./controllers/paymentController");
+const orderRouter = require("./controllers/orderController");
 
 
 const app= express()
@@ -51,6 +53,8 @@ app.use("/api/v2/shop" , shopRouter)
 app.use("/api/v2/product" , productRouter)
 app.use("/api/v2/event" , eventRouter)
 app.use("/api/v2/coupen" , coupenCodeRouter)
+app.use("/api/v2/payment" , paymentRouter)
+app.use("/api/v2/order" , orderRouter)
 
 
 

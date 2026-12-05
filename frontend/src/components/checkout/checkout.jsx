@@ -249,7 +249,7 @@ const Checkout = () => {
     };
 
     localStorage.setItem("latestOrder", JSON.stringify(orderData));
-    navigate("/payment");
+    navigate("/payment", { state: orderData });
   };
 
   const inputClass =

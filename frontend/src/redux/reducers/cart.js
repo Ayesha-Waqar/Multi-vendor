@@ -42,5 +42,8 @@ export const cartReducer = createReducer(initialState, (builder) => {
           (i) => (i._id || i.id) !== targetId
         ),
       };
+    })
+    .addCase("clearCart", (state) => {
+      state.cart = [];
     });
 });

@@ -1,4 +1,5 @@
-import { useState, useRef } from "react";
+import { useState, useRef ,  useMemo   } from "react";
+import { Country, State } from "country-state-city";
 import { AiOutlineCamera, AiOutlineArrowRight, AiOutlineDelete, AiOutlinePlus, AiOutlineClose } from "react-icons/ai";
 import { FiLogOut } from "react-icons/fi";
 import { FaEye, FaEyeSlash, FaLock } from "react-icons/fa";
@@ -958,6 +959,12 @@ const Address = ({ user }) => {
     }
   };
 
+   const countries = useMemo(() => Country.getAllCountries(), []);
+  const states = useMemo(
+    () => (country ? State.getStatesOfCountry(country) : []),
+    [country]
+  );
+
   return (
     <div className="w-full bg-white rounded-2xl shadow-lg border border-pink-100 p-4 sm:p-6">
       {/* Header */}
@@ -1005,7 +1012,7 @@ const Address = ({ user }) => {
 
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
               {/* Country & City */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className={labelClass}>Country</label>
                   <input
@@ -1027,6 +1034,52 @@ const Address = ({ user }) => {
                     className={inputClass}
                     required
                   />
+                </div>
+              </div> */}
+      
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className={labelClass}>Country</label>
+                  <select
+                    value={country}
+                    onChange={(e) => {
+                      setCountry(e.target.value);
+                      setCity("");
+                    }}
+                    className={inputClass}
+                    required
+                  >
+                    <option value="">Choose your country</option>
+                    {country &&
+                      !countries.some((c) => c.isoCode === country) && (
+                        <option value={country}>{country}</option>
+                      )}
+                    {countries.map((item) => (
+                      <option key={item.isoCode} value={item.isoCode}>
+                        {item.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className={labelClass}>City</label>
+                  <select
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    className={inputClass}
+                    required
+                  >
+                    <option value="">Choose your City</option>
+                    {city && !states.some((s) => s.isoCode === city) && (
+                      <option value={city}>{city}</option>
+                    )}
+                    {states.map((item) => (
+                      <option key={item.isoCode} value={item.isoCode}>
+                        {item.name}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
 

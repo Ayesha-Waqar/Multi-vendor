@@ -21,3 +21,10 @@ export const RemoveFromCart = (data) => async (dispatch, getState) => {
   localStorage.setItem("cartItems", JSON.stringify(getState().cart.cart));
   return data;
 };
+
+// clear entire cart (e.g. after order placement)
+export const clearCart = () => async (dispatch) => {
+  dispatch({ type: "clearCart" });
+  localStorage.setItem("cartItems", JSON.stringify([]));
+  window.dispatchEvent(new Event("cartUpdated"));
+};
