@@ -225,9 +225,9 @@ userRouter.get("/logout", isAuthenticated, catchAsyncErrors(async (req, res, nex
 // ===========================UPDATE USER ===========================
 const updateUserDataHandler = catchAsyncErrors(async (req, res, next) => {
   try {
-    const { name, email, phoneNumber, password, avatar } = req.body;
+    const { name, email, phoneNumber, avatar } = req.body;
 
-    const user = await User.findById(req.user.id).select("+password");
+    const user = await User.findById(req.user.id);
 
     if (!user) {
       return next(new ErrorHandler("User does not exist", 404));
@@ -250,16 +250,6 @@ const updateUserDataHandler = catchAsyncErrors(async (req, res, next) => {
         return next(new ErrorHandler("Email is already registered", 400));
       }
       user.email = email;
-    }
-
-    // Update password only if user provided a new password
-    if (password && password.trim() !== "") {
-      if (password.length < 4) {
-        return next(
-          new ErrorHandler("Password should be greater than 4 characters", 400)
-        );
-      }
-      user.password = password;
     }
 
     // Update avatar if provided (base64 string)
@@ -517,4 +507,6 @@ userRouter.put(
 
   })
 );
+
+
 module.exports = userRouter;

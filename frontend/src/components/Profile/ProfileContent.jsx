@@ -15,7 +15,6 @@ const ProfileInfo = ({ user }) => {
   const [name, setName] = useState(user?.name || "");
   const [email, setEmail] = useState(user?.email || "");
   const [phone, setPhone] = useState(user?.phoneNumber || "");
-  const [password, setPassword] = useState("");
   const [avatar, setAvatar] = useState(null);
   const [avatarPreview, setAvatarPreview] = useState(user?.avatar?.url || "");
   const fileInputRef = useRef(null);
@@ -50,7 +49,6 @@ const ProfileInfo = ({ user }) => {
           email,
           name,
           phoneNumber: phone,
-          password: password || undefined,
           avatar: avatar || undefined,
         })
       );
@@ -127,7 +125,7 @@ const ProfileInfo = ({ user }) => {
             />
           </div>
 
-          <div>
+          {/* <div>
             <label className="font-medium text-gray-700">
               Password <span className="text-gray-400 text-xs">(optional)</span>
             </label>
@@ -138,7 +136,7 @@ const ProfileInfo = ({ user }) => {
               onChange={(e) => setPassword(e.target.value)}
               className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
             />
-          </div>
+          </div> */}
         </div>
 
         <button
