@@ -1,4 +1,4 @@
-import { useState, useRef ,  useMemo   } from "react";
+import { useState, useRef ,  useMemo, useEffect   } from "react";
 import { Country, State } from "country-state-city";
 import { AiOutlineCamera, AiOutlineArrowRight, AiOutlineDelete, AiOutlinePlus, AiOutlineClose } from "react-icons/ai";
 import { FiLogOut } from "react-icons/fi";
@@ -11,6 +11,7 @@ import { server } from "../../server";
 import axios from "axios";
 import toast from 'react-hot-toast';
 import { updateUser, updateUserAddress, deleteUserAddress } from "../../redux/actions/user";
+import {getUserOrders} from "../../redux/actions/order"
 
 const ProfileInfo = ({ user }) => {
   const [name, setName] = useState(user?.name || "");
@@ -180,7 +181,7 @@ const ProfileContent = ({ active }) => {
 
       {/* ORDERS */}
       {active === 2 && (
-        <AllOrders />
+        <AllOrders user={user}/>
       )}
 
       {/* REFUND ORDERS */}
@@ -211,28 +212,19 @@ const ProfileContent = ({ active }) => {
   );
 };
 
-const AllOrders = () => {
-  const Orders = [
-    {
-      id: "ORD-1001",
-      status: "Processing",
-      total: 120,
-      qty: 1,
-    },
-    {
-      id: "ORD-1002",
-      status: "Delivered",
-      total: 250,
-      qty: 2,
-    },
-    {
-      id: "ORD-1003",
-      status: "Shipped",
-      total: 80,
-      qty: 1,
-    },
-  ];
+const AllOrders = ({ user }) => {
 
+  const {orders} = useSelector((state)=>state.orders)
+  const dispatch = useDispatch()
+  useEffect(()=>{
+    try{
+      dispatch(getUserOrders(user._id))
+    }
+    catch(err){
+      console.log("")
+    }
+  },[])
+  // console.log("order" , orders)
   const columns = [
     {
       field: "id",
@@ -312,12 +304,16 @@ const AllOrders = () => {
   ];
   const rows = []
   //pushing orders data into rows 
-  Orders && Orders.forEach((order) => {
+  orders && orders.forEach((order) => {
     rows.push({
-      id: order.id,
+      id: order._id,
       status: order.status,
-      total: `$ ${order.total}`,
-      itemsQty: order.qty
+      total: `$ ${order.totalPrice}`,
+      itemsQty:
+        order.cart?.reduce(
+          (total, item) => total + Number(item.qty ?? item.quantity ?? 1),
+          0
+        ) || 0,
     })
   })
 

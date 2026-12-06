@@ -6,6 +6,7 @@ import { eventReducer } from "./reducers/event.js";
 import { CoupenCodeReducer } from "./reducers/coupens.js";
 import { cartReducer } from "./reducers/cart.js";
 import { wishlistReducer } from "./reducers/wishlist.js";
+import { orderReducer } from "./reducers/order.js";
 
 const Store = configureStore({
   reducer: {
@@ -16,6 +17,7 @@ const Store = configureStore({
     coupencodes: CoupenCodeReducer,
     cart: cartReducer,
     wishlist: wishlistReducer,
+    orders:orderReducer,
   },
 });
 

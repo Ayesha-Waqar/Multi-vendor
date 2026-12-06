@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllEvents } from "../redux/actions/event";
 import { getAllProducts } from "../redux/actions/product";
@@ -226,6 +226,7 @@ const ProductInfoTabs = ({ product, relatedCount }) => {
 /* ------------------------------------------------------------------------------- */
 
 const ProductDetails = () => {
+  const navigate= useNavigate()
   const { slug } = useParams();
   const dispatch = useDispatch();
   const { allProducts } = useSelector((state) => state.products || {});
@@ -502,12 +503,17 @@ const ProductDetails = () => {
                 <button
                   disabled={product.stock === 0}
                   className="flex-1 flex items-center justify-center gap-1.5 bg-pink-400 hover:bg-pink-500 disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-sm font-semibold py-2 rounded-full shadow-sm transition-all"
-                  onClick={() => { addToCartHandler(product._id) }}
+                  onClick={() => { addToCartHandler(product._id) 
+                    
+                  }}
                 >
                   <AiOutlineShoppingCart className="text-base" />
                   Add to Cart
                 </button>
                 <button
+                 onClick={() => { addToCartHandler(product._id) 
+                    navigate("/checkout")
+                  }}
                   disabled={product.stock === 0}
                   className="flex-1 bg-blue-400 hover:bg-blue-500 disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-sm font-semibold py-2 rounded-full shadow-sm transition-all"
                 >
