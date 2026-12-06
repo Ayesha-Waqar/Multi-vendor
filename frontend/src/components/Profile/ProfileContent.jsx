@@ -191,7 +191,7 @@ const ProfileContent = ({ active }) => {
 
       {/*Track Orders   */}
       {active === 5 && (
-        <TrackOrders />
+        <TrackOrders user={user} />
       )}
 
       {/* Payment mothods */}
@@ -571,27 +571,28 @@ const RefundOrders = ({ user }) => {
   );
 }
 
-const TrackOrders = () => {
-  const Orders = [
-    {
-      id: "ORD-1001",
-      status: "Processing",
-      total: 120,
-      qty: 1,
-    },
-    {
-      id: "ORD-1002",
-      status: "Delivered",
-      total: 250,
-      qty: 2,
-    },
-    {
-      id: "ORD-1003",
-      status: "Shipped",
-      total: 80,
-      qty: 1,
-    },
-  ];
+const TrackOrders = ({ user }) => {
+  const [orders, setOrders] = useState([]);
+
+  useEffect(() => {
+    const fetchTrackOrders = async () => {
+      if (!user?._id) return;
+      try {
+        const { data } = await axios.get(
+          `${server}/order/get-all-orders/${user._id}`,
+          { withCredentials: true }
+        );
+        const activeOrders = (data.orders || []).filter(
+          (order) => order.status !== "Delivered"
+        );
+        setOrders(activeOrders);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+
+    fetchTrackOrders();
+  }, [user?._id]);
   const columns = [
     {
       field: "id",
@@ -659,7 +660,7 @@ const TrackOrders = () => {
       sortable: false,
       renderCell: (params) => (
         <Link
-          to={`/user/order/${params.id}`}
+          to={`/user/track/order/${params.id}`}
           className="flex items-center h-full"
         >
           <div className="w-9 h-9 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center transition-all duration-300 hover:bg-blue-600 hover:text-white shadow-sm">
