@@ -115,9 +115,9 @@ const LoginPage = () => {
                                 </label>
                             </div>
                             <div>
-                                <a href=".forgot-password" className="font-medium text-brand-text hover:text-brand-dark">
+                                <Link to="/forgot-password" className="font-medium text-brand-text hover:text-brand-dark">
                                     Forgot Your Password?
-                                </a>
+                                </Link>
                             </div>
                         </div>
 

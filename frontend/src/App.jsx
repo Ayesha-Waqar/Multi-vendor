@@ -23,6 +23,8 @@ import {
 import CheckOut from "./pages/CheckOut.jsx"
 import PaymentPage from "./pages/PaymentPage.jsx";
 import OrderSuccessPage from "./pages/OrderSuccessPage"
+import ForgotPasswordPage from "./pages/ForgotPasswordPage"
+import ResetPasswordPage from "./pages/ResetPasswordPage"
 import { Toaster } from "react-hot-toast";
 import { useEffect } from "react";
 import "./app.css"
@@ -58,6 +60,10 @@ const App = () => {
       <Routes>
         <Route path="/Login" element={<Login />} />
         <Route path="/sign-up" element={<SignUp />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
+        <Route path="/shop-forgot-password" element={<ForgotPasswordPage isSeller />} />
+        <Route path="/shop-reset-password/:token" element={<ResetPasswordPage isSeller />} />
         <Route path="/user-activation/:token" element={<UserActivation />} />
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />

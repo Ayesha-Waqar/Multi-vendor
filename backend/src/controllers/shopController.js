@@ -306,4 +306,91 @@ shopRouter.put(
   })
 );
 
+// ================= FORGOT PASSWORD (SELLER) =================
+shopRouter.post(
+  "/forgot-password",
+  catchAsyncErrors(async (req, res, next) => {
+    const { email } = req.body;
+    if (!email) {
+      return next(new ErrorHandler("Please enter your shop email", 400));
+    }
+
+    const shop = await Shop.findOne({ email });
+    if (!shop) {
+      return next(new ErrorHandler("No shop found with this email", 404));
+    }
+
+    const resetToken = jwt.sign(
+      { id: shop._id },
+      process.env.ACTIVATION_SECRET,
+      { expiresIn: "15m" }
+    );
+
+    shop.resetPasswordToken = resetToken;
+    shop.resetPasswordTime = Date.now() + 15 * 60 * 1000;
+    await shop.save({ validateBeforeSave: false });
+
+    const resetUrl = `${process.env.FRONTEND_URL}/shop-reset-password/${resetToken}`;
+
+    await sendMail({
+      email: shop.email,
+      subject: "Reset Your Seller Password",
+      text: `Click the link below to reset your seller account password (valid for 15 minutes):\n\n${resetUrl}`,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Password reset link sent to your email.",
+    });
+  })
+);
+
+// ================= RESET PASSWORD (SELLER) =================
+shopRouter.put(
+  "/reset-password/:token",
+  catchAsyncErrors(async (req, res, next) => {
+    const { token } = req.params;
+    const { password, confirmPassword } = req.body;
+
+    if (!password || !confirmPassword) {
+      return next(new ErrorHandler("Please enter both password fields", 400));
+    }
+    if (password.length < 4) {
+      return next(
+        new ErrorHandler("Password must be at least 4 characters", 400)
+      );
+    }
+    if (password !== confirmPassword) {
+      return next(new ErrorHandler("Passwords do not match", 400));
+    }
+
+    let decoded;
+    try {
+      decoded = jwt.verify(token, process.env.ACTIVATION_SECRET);
+    } catch {
+      return next(new ErrorHandler("Reset link is invalid or expired", 400));
+    }
+
+    const shop = await Shop.findOne({
+      _id: decoded.id,
+      resetPasswordToken: token,
+      resetPasswordTime: { $gt: Date.now() },
+    });
+
+    if (!shop) {
+      return next(new ErrorHandler("Reset link is invalid or expired", 400));
+    }
+
+    shop.password = password;
+    shop.resetPasswordToken = undefined;
+    shop.resetPasswordTime = undefined;
+    await shop.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Seller password reset successfully! You can now log in.",
+    });
+  })
+);
+
 module.exports = shopRouter;
