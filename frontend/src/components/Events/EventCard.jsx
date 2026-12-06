@@ -51,7 +51,7 @@ const EventCard = ({ data }) => {
         {/* Content */}
         <div className="flex-1 w-full">
           <Link to={`/product/${productSlug}`}>
-            <h2 className="text-3xl font-bold text-gray-800 hover:text-blue-600 transition-colors">
+            <h2 className="text-3xl font-bold text-gray-800 hover:text-sky-500 transition-colors">
               {data.name}
             </h2>
           </Link>
@@ -62,7 +62,7 @@ const EventCard = ({ data }) => {
 
           {/* Price */}
           <div className="flex flex-wrap items-center gap-4 mt-5">
-            <span className="text-red-400 line-through text-xl">
+            <span className="text-sky-400 line-through text-xl">
               ${data.originalPrice || data.price}
             </span>
 
@@ -76,8 +76,8 @@ const EventCard = ({ data }) => {
           </div>
 
           {/* Timer */}
-          <div className="mt-7 bg-sky-50 border border-blue-100 rounded-xl p-5 shadow-sm">
-            <p className="text-sm font-semibold text-blue-600 uppercase tracking-wider mb-3">
+          <div className="mt-7 bg-sky-50 border border-sky-100 rounded-xl p-5 shadow-sm">
+            <p className="text-sm font-semibold text-sky-500 uppercase tracking-wider mb-3">
               Offer Ends In
             </p>
 
@@ -92,7 +92,7 @@ const EventCard = ({ data }) => {
             <div className="flex items-center border border-gray-200 rounded-full overflow-hidden shadow-sm">
               <button
                 onClick={handleDecrease}
-                className="px-3 py-1 text-sm font-bold text-blue-600 hover:bg-sky-50 transition-colors"
+                className="px-3 py-1 text-sm font-bold text-sky-500 hover:bg-sky-50 transition-colors"
               >
                 -
               </button>
@@ -101,7 +101,7 @@ const EventCard = ({ data }) => {
               </span>
               <button
                 onClick={handleIncrease}
-                className="px-3 py-1 text-sm font-bold text-blue-600 hover:bg-sky-50 transition-colors"
+                className="px-3 py-1 text-sm font-bold text-sky-500 hover:bg-sky-50 transition-colors"
               >
                 +
               </button>
@@ -111,14 +111,14 @@ const EventCard = ({ data }) => {
           {/* Buttons */}
           <div className="flex flex-wrap gap-4 mt-8">
             <button
-              className="px-7 py-3 rounded-lg bg-blue-500 text-white font-semibold hover:bg-blue-600 transition-all duration-300 shadow-md"
+              className="px-7 py-3 rounded-lg bg-sky-400 text-white font-semibold hover:bg-sky-500 transition-all duration-300 shadow-md"
               onClick={() => { addToCartHandler(data._id) }}>
               Add To Cart
             </button>
 
             <Link
               to={`/product/${productSlug}`}
-              className="px-7 py-3 rounded-lg border border-blue-500 text-blue-600 font-semibold hover:bg-blue-500 hover:text-white transition-all duration-300"
+              className="px-7 py-3 rounded-lg border border-sky-400 text-sky-500 font-semibold hover:bg-sky-400 hover:text-white transition-all duration-300"
             >
               See Details
             </Link>

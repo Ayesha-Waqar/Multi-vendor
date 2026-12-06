@@ -154,7 +154,7 @@ const OrderDetailsPage = () => {
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
             <Link
               to="/profile"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-blue-200 text-blue-600 font-semibold text-sm hover:bg-sky-50 transition shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-sky-200 text-sky-500 font-semibold text-sm hover:bg-sky-50 transition shadow-sm"
             >
               <AiOutlineArrowLeft size={16} />
               Back to Orders
@@ -167,7 +167,7 @@ const OrderDetailsPage = () => {
                     type="button"
                     disabled={requestingRefund}
                     onClick={handleRefundRequest}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 text-white font-semibold text-sm hover:bg-amber-600 transition shadow-sm disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500 text-white font-semibold text-sm hover:bg-sky-500 transition shadow-sm disabled:opacity-50 cursor-pointer"
                   >
                     {requestingRefund ? "Requesting..." : "Request Refund"}
                   </button>
@@ -175,7 +175,7 @@ const OrderDetailsPage = () => {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition shadow-sm cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500 text-white font-semibold text-sm hover:bg-sky-600 transition shadow-sm cursor-pointer"
                 >
                   <AiOutlinePrinter size={16} />
                   Print Receipt
@@ -185,11 +185,11 @@ const OrderDetailsPage = () => {
           </div>
 
           {loading ? (
-            <div className="bg-white rounded-3xl border border-blue-100 shadow-lg p-12 text-center text-gray-500">
+            <div className="bg-white rounded-3xl border border-sky-100 shadow-lg p-12 text-center text-gray-500">
               Loading order receipt...
             </div>
           ) : !order ? (
-            <div className="bg-white rounded-3xl border border-blue-100 shadow-lg p-12 text-center">
+            <div className="bg-white rounded-3xl border border-sky-100 shadow-lg p-12 text-center">
               <h2 className="text-xl font-bold text-gray-800 mb-2">
                 Order Not Found
               </h2>
@@ -198,16 +198,16 @@ const OrderDetailsPage = () => {
               </p>
               <Link
                 to="/profile"
-                className="inline-block px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-600 transition"
+                className="inline-block px-5 py-2.5 rounded-xl bg-sky-500 text-white text-sm font-semibold hover:bg-sky-500 transition"
               >
                 Go to My Orders
               </Link>
             </div>
           ) : (
             /* Receipt Card */
-            <div className="bg-white rounded-3xl border border-blue-100 shadow-xl overflow-hidden">
+            <div className="bg-white rounded-3xl border border-sky-100 shadow-xl overflow-hidden">
               {/* Receipt Header */}
-              <div className="bg-blue-600 text-white p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+              <div className="bg-sky-500 text-white p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center">
                     <BsFillBagFill size={22} />
@@ -229,8 +229,8 @@ const OrderDetailsPage = () => {
                   <span
                     className={`inline-block px-3.5 py-1 rounded-full text-xs font-bold ${
                       order.status === "Delivered"
-                        ? "bg-white text-blue-700"
-                        : "bg-white text-blue-600"
+                        ? "bg-white text-sky-600"
+                        : "bg-white text-sky-500"
                     }`}
                   >
                     {order.status}
@@ -245,7 +245,7 @@ const OrderDetailsPage = () => {
               </div>
 
               {/* Customer & Shipping Details */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 sm:p-8 border-b border-dashed border-blue-200 bg-sky-50/30">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 sm:p-8 border-b border-dashed border-sky-200 bg-sky-50/30">
                 <div>
                   <h2 className="text-xs uppercase tracking-wider text-gray-400 font-bold mb-2">
                     Ordered By
@@ -295,7 +295,7 @@ const OrderDetailsPage = () => {
               </div>
 
               {/* Order Items Receipt List */}
-              <div className="p-6 sm:p-8 border-b border-dashed border-blue-200">
+              <div className="p-6 sm:p-8 border-b border-dashed border-sky-200">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-base font-bold text-gray-900">
                     Order Items ({totalItemsQty}{" "}
@@ -325,13 +325,13 @@ const OrderDetailsPage = () => {
                               <img
                                 src={getItemImage(item)}
                                 alt={item.name || "Product"}
-                                className="w-20 h-20 rounded-xl object-cover border border-blue-100 bg-gray-50 shrink-0"
+                                className="w-20 h-20 rounded-xl object-cover border border-sky-100 bg-gray-50 shrink-0"
                               />
                             </Link>
                             <div>
                               <Link
                                 to={`/product/${productSlug}`}
-                                className="font-semibold text-gray-900 hover:text-blue-600 transition"
+                                className="font-semibold text-gray-900 hover:text-sky-500 transition"
                               >
                                 {item.name || "Product"}
                               </Link>
@@ -354,15 +354,15 @@ const OrderDetailsPage = () => {
                             <div className="flex items-center gap-3 print:hidden">
                               <Link
                                 to={`/product/${productSlug}`}
-                                className="text-xs font-semibold text-blue-600 hover:underline"
+                                className="text-xs font-semibold text-sky-500 hover:underline"
                               >
                                 View Product →
                               </Link>
 
                               {isDelivered && (
                                 item.isReviewed ? (
-                                  <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 text-blue-700 text-xs sm:text-sm font-bold border border-blue-200">
-                                    <AiFillStar className="text-amber-400" size={16} />
+                                  <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 text-sky-600 text-xs sm:text-sm font-bold border border-sky-200">
+                                    <AiFillStar className="text-sky-400" size={16} />
                                     Reviewed ✓
                                   </span>
                                 ) : (
@@ -374,9 +374,9 @@ const OrderDetailsPage = () => {
                                       );
                                       setComment("");
                                     }}
-                                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg hover:scale-[1.02] transition cursor-pointer"
+                                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg hover:scale-[1.02] transition cursor-pointer"
                                   >
-                                    <AiFillStar className="text-amber-300" size={16} />
+                                    <AiFillStar className="text-sky-300" size={16} />
                                     {isReviewOpen ? "Close Review" : "Write a Review"}
                                   </button>
                                 )
@@ -388,7 +388,7 @@ const OrderDetailsPage = () => {
                         {isDelivered && isReviewOpen && (
                           <form
                             onSubmit={(e) => handleReviewSubmit(e, item)}
-                            className="mt-4 p-4 rounded-2xl bg-sky-50/50 border border-blue-100 space-y-3 print:hidden"
+                            className="mt-4 p-4 rounded-2xl bg-sky-50/50 border border-sky-100 space-y-3 print:hidden"
                           >
                             <label className="block text-xs font-semibold text-gray-700">
                               Write your review for {item.name}
@@ -398,7 +398,7 @@ const OrderDetailsPage = () => {
                               value={comment}
                               onChange={(e) => setComment(e.target.value)}
                               placeholder="Share your experience with this product..."
-                              className="w-full rounded-xl border border-blue-200 bg-white p-3 text-sm text-gray-800 outline-none focus:border-blue-500"
+                              className="w-full rounded-xl border border-sky-200 bg-white p-3 text-sm text-gray-800 outline-none focus:border-sky-400"
                             />
                             <div className="flex items-center justify-end gap-2">
                               <button
@@ -414,7 +414,7 @@ const OrderDetailsPage = () => {
                               <button
                                 type="submit"
                                 disabled={submittingReview}
-                                className="px-4 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition disabled:opacity-50 cursor-pointer"
+                                className="px-4 py-1.5 rounded-xl bg-sky-500 text-white text-xs font-semibold hover:bg-sky-600 transition disabled:opacity-50 cursor-pointer"
                               >
                                 {submittingReview
                                   ? "Submitting..."
@@ -430,7 +430,7 @@ const OrderDetailsPage = () => {
               </div>
 
               {/* Payment & Totals Footer */}
-              <div className="p-6 sm:p-8 bg-blue-50/30 grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
+              <div className="p-6 sm:p-8 bg-sky-50/30 grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
                 <div className="text-sm text-gray-600 space-y-1">
                   <h3 className="text-xs uppercase tracking-wider text-gray-400 font-bold mb-2">
                     Payment Information
@@ -456,7 +456,7 @@ const OrderDetailsPage = () => {
                   </div>
                   <div className="flex justify-between text-gray-600">
                     <span>Total Paid / Due</span>
-                    <span className="text-lg font-extrabold text-blue-700">
+                    <span className="text-lg font-extrabold text-sky-600">
                       US$ {Number(order.totalPrice || 0).toFixed(2)}
                     </span>
                   </div>

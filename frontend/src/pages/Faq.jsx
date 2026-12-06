@@ -57,7 +57,7 @@ const FAQPage = () => {
         <div className="w-11/12 md:w-10/12 lg:w-8/12 mx-auto">
           {/* Heading */}
           <div className="text-center mb-12 ">
-            <span className="inline-block px-4 py-1 rounded-full bg-blue-100 text-blue-600 font-semibold text-sm mb-4 ">
+            <span className="inline-block px-4 py-1 rounded-full bg-sky-100 text-sky-500 font-semibold text-sm mb-4 ">
               Support Center
             </span>
 
@@ -76,7 +76,7 @@ const FAQPage = () => {
             {faqData.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-2xl border border-blue-100 shadow-sm hover:shadow-lg transition-all duration-300"
+                className="bg-white rounded-2xl border border-sky-100 shadow-sm hover:shadow-lg transition-all duration-300"
               >
                 <button
                   onClick={() => toggle(item.id)}
@@ -86,7 +86,7 @@ const FAQPage = () => {
                     {item.question}
                   </h2>
 
-                  <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white flex-shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-sky-500 flex items-center justify-center text-white flex-shrink-0">
                     {activeTab === item.id ? (
                       <RxMinus size={18} />
                     ) : (
@@ -102,7 +102,7 @@ const FAQPage = () => {
                       : "max-h-0 opacity-0"
                   }`}
                 >
-                  <div className="px-5 pb-5 border-t border-blue-100 text-gray-600 leading-7">
+                  <div className="px-5 pb-5 border-t border-sky-100 text-gray-600 leading-7">
                     {item.answer}
                   </div>
                 </div>
@@ -111,7 +111,7 @@ const FAQPage = () => {
           </div>
 
           {/* Contact Box */}
-          <div className="mt-14 bg-white rounded-3xl shadow-md border border-blue-100 p-8 text-center">
+          <div className="mt-14 bg-white rounded-3xl shadow-md border border-sky-100 p-8 text-center">
             <h2 className="text-2xl font-bold text-gray-800">
               Still Need Help?
             </h2>
@@ -120,7 +120,7 @@ const FAQPage = () => {
               Our support team is always ready to help you with your questions.
             </p>
 
-            <button className="mt-6 px-8 py-3 rounded-full bg-blue-600 text-white font-semibold hover:scale-105 transition duration-300">
+            <button className="mt-6 px-8 py-3 rounded-full bg-sky-500 text-white font-semibold hover:scale-105 transition duration-300">
               Contact Support
             </button>
           </div>

@@ -21,7 +21,7 @@ const Sponsered = () => {
       <div className="w-11/12 max-w-7xl mx-auto">
         {/* Heading */}
         <div className="mb-12 text-center">
-          <span className="inline-block rounded-full bg-blue-100 px-4 py-1 text-sm font-semibold text-blue-600">
+          <span className="inline-block rounded-full bg-sky-100 px-4 py-1 text-sm font-semibold text-sky-500">
             Our Partners
           </span>
 
@@ -29,7 +29,7 @@ const Sponsered = () => {
             Trusted Brands
           </h2>
 
-          <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-blue-600"></div>
+          <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-sky-500"></div>
 
           <p className="mx-auto mt-5 max-w-2xl text-gray-600 leading-7">
             We proudly partner with globally recognized brands to deliver
@@ -39,18 +39,18 @@ const Sponsered = () => {
         </div>
 
         {/* Brands */}
-        <div className="rounded-3xl bg-white p-8 shadow-lg border border-blue-100">
+        <div className="rounded-3xl bg-white p-8 shadow-lg border border-sky-100">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
             {brands.map(({ name, Icon }) => (
               <div
                 key={name}
-                className="group flex flex-col items-center justify-center rounded-2xl border border-blue-100 bg-sky-50 p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+                className="group flex flex-col items-center justify-center rounded-2xl border border-sky-100 bg-sky-50 p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
               >
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white shadow">
-                  <Icon className="text-4xl text-sky-500 transition duration-300 group-hover:text-blue-600" />
+                  <Icon className="text-4xl text-sky-500 transition duration-300 group-hover:text-sky-500" />
                 </div>
 
-                <h3 className="mt-4 text-base font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">
+                <h3 className="mt-4 text-base font-semibold text-slate-700 group-hover:text-sky-500 transition-colors">
                   {name}
                 </h3>
               </div>

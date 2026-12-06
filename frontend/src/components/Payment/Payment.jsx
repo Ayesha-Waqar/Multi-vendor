@@ -204,7 +204,7 @@ const StripeCardForm = ({
       <button
         type="submit"
         disabled={submitting || !stripe || !hasItems}
-        className="px-10 h-11 bg-[#f63b60] hover:bg-[#e02d50] disabled:opacity-60 text-white font-semibold rounded-md shadow-sm transition cursor-pointer"
+        className="px-10 h-11 bg-[#38bdf8] hover:bg-[#0ea5e9] disabled:opacity-60 text-white font-semibold rounded-md shadow-sm transition cursor-pointer"
       >
         {submitting ? "Processing..." : "Submit"}
       </button>
@@ -400,16 +400,16 @@ const Payment = ({ stripeConfigured = false }) => {
   };
 
   const inputClass =
-    "w-full h-10 px-3 rounded-md border border-gray-300 bg-white text-sm text-gray-800 outline-none focus:border-[#f63b60] focus:ring-2 focus:ring-blue-100 transition";
+    "w-full h-10 px-3 rounded-md border border-gray-300 bg-white text-sm text-gray-800 outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-sky-100 transition";
   const labelClass = "block text-sm font-medium text-gray-700 pb-1.5";
 
   return (
-    <div className="w-full bg-[#f6f6f5] min-h-[75vh] pb-12">
+    <div className="w-full bg-[#f0f9ff] min-h-[75vh] pb-12">
       <CheckoutSteps active={2} />
 
       <div className="w-full flex flex-col items-center py-6 sm:py-8 px-4">
         {activeCart.length === 0 && (
-          <div className="w-full max-w-6xl mb-6 rounded-md border border-blue-200 bg-white p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+          <div className="w-full max-w-6xl mb-6 rounded-md border border-sky-200 bg-white p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
             <div>
               <h3 className="text-base font-semibold text-gray-900">
                 Your cart is currently empty
@@ -420,7 +420,7 @@ const Payment = ({ stripeConfigured = false }) => {
             </div>
             <Link
               to="/products"
-              className="px-5 py-2 rounded-md bg-[#f63b60] hover:bg-[#e02d50] text-white text-sm font-semibold transition"
+              className="px-5 py-2 rounded-md bg-[#38bdf8] hover:bg-[#0ea5e9] text-white text-sm font-semibold transition"
             >
               Browse Products
             </Link>
@@ -465,7 +465,7 @@ const Payment = ({ stripeConfigured = false }) => {
                     labelClass={labelClass}
                   />
                 ) : (
-                  <div className="mt-4 rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+                  <div className="mt-4 rounded-md border border-sky-200 bg-sky-50 p-4 text-sm text-sky-600">
                     Stripe keys are not configured yet. Add{" "}
                     <code className="font-semibold">STRIPE_API_KEY</code> and{" "}
                     <code className="font-semibold">STRIPE_SECRET_KEY</code> to{" "}
@@ -499,7 +499,7 @@ const Payment = ({ stripeConfigured = false }) => {
                   <button
                     type="submit"
                     disabled={submitting || activeCart.length === 0}
-                    className="px-8 h-11 bg-[#f63b60] hover:bg-[#e02d50] disabled:opacity-60 text-white font-semibold rounded-md shadow-sm transition cursor-pointer"
+                    className="px-8 h-11 bg-[#38bdf8] hover:bg-[#0ea5e9] disabled:opacity-60 text-white font-semibold rounded-md shadow-sm transition cursor-pointer"
                   >
                     {submitting ? "Placing Order..." : "Confirm"}
                   </button>
@@ -536,7 +536,7 @@ const Payment = ({ stripeConfigured = false }) => {
                   <button
                     type="button"
                     onClick={() => setDiscountPrice(0)}
-                    className="text-xs text-[#f63b60] hover:underline cursor-pointer"
+                    className="text-xs text-[#38bdf8] hover:underline cursor-pointer"
                   >
                     Remove
                   </button>
@@ -560,7 +560,7 @@ const Payment = ({ stripeConfigured = false }) => {
               />
               <button
                 type="submit"
-                className="w-full h-10 border border-[#f63b60] text-center text-[#f63b60] font-semibold rounded-md hover:bg-[#f63b60] hover:text-white transition cursor-pointer"
+                className="w-full h-10 border border-[#38bdf8] text-center text-[#38bdf8] font-semibold rounded-md hover:bg-[#38bdf8] hover:text-white transition cursor-pointer"
               >
                 Apply code
               </button>

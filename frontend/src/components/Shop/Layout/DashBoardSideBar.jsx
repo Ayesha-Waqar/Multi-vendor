@@ -99,7 +99,7 @@ const DashBoardSideBar = ({ active, isOpen, setIsOpen }) => {
 <aside
   className="
     bg-white
-    border-r border-blue-100
+    border-r border-sky-100
     shadow-sm
 
     /* Mobile */
@@ -150,8 +150,8 @@ const DashBoardSideBar = ({ active, isOpen, setIsOpen }) => {
 
             ${
               isActive
-                ? "bg-blue-100 text-black shadow-sm"
-                : "text-gray-600 hover:bg-blue-50 hover:text-black"
+                ? "bg-sky-100 text-black shadow-sm"
+                : "text-gray-600 hover:bg-sky-50 hover:text-black"
             }
           `}
         >
@@ -165,8 +165,8 @@ const DashBoardSideBar = ({ active, isOpen, setIsOpen }) => {
 
               ${
                 isActive
-                  ? "text-blue-600"
-                  : "text-blue-400 group-hover:text-blue-500"
+                  ? "text-sky-500"
+                  : "text-sky-400 group-hover:text-sky-400"
               }
             `}
           >
@@ -195,7 +195,7 @@ const DashBoardSideBar = ({ active, isOpen, setIsOpen }) => {
                 w-1.5
                 h-6
                 rounded-full
-                bg-blue-500
+                bg-sky-400
               "
             />
           )}

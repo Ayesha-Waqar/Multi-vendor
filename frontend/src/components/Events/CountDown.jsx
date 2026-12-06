@@ -50,7 +50,7 @@ const CountDown = ({ data, product, isDeadline }) => {
     }
 
     return (
-      <span key={interval} className="text-lg font-bold text-blue-600 bg-blue-100/60 px-3 py-1.5 rounded-lg shadow-xs">
+      <span key={interval} className="text-lg font-bold text-sky-500 bg-sky-100/60 px-3 py-1.5 rounded-lg shadow-xs">
         {timeLeft[interval]} <span className="text-xs font-medium text-gray-600 uppercase ml-0.5">{interval}</span>
       </span>
     );
@@ -61,7 +61,7 @@ const CountDown = ({ data, product, isDeadline }) => {
       {timerComponents.length ? (
         timerComponents
       ) : (
-        <span className={`text-lg font-black uppercase tracking-[0.2em] ${isDeadline ? 'text-red-500' : 'text-red-600'}`}>
+        <span className={`text-lg font-black uppercase tracking-[0.2em] ${isDeadline ? 'text-sky-500' : 'text-sky-500'}`}>
           Event Concluded
         </span>
       )}

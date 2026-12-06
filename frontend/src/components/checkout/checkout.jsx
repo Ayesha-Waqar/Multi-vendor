@@ -28,8 +28,8 @@ export const CheckoutSteps = ({ active = 1 }) => {
               <div
                 className={`px-5 sm:px-6 h-9 sm:h-10 rounded-full flex items-center justify-center text-sm sm:text-base font-semibold transition-colors ${
                   isActive
-                    ? "bg-[#f63b60] text-white shadow-sm"
-                    : "bg-[#FDE1E6] text-[#f63b60]"
+                    ? "bg-[#38bdf8] text-white shadow-sm"
+                    : "bg-[#FDE1E6] text-[#38bdf8]"
                 }`}
               >
                 {step.label}
@@ -38,7 +38,7 @@ export const CheckoutSteps = ({ active = 1 }) => {
               {index < steps.length - 1 && (
                 <div
                   className={`w-8 sm:w-16 md:w-24 h-1 ${
-                    isLineActive ? "bg-[#f63b60]" : "bg-[#FDE1E6]"
+                    isLineActive ? "bg-[#38bdf8]" : "bg-[#FDE1E6]"
                   }`}
                 />
               )}
@@ -253,13 +253,13 @@ const Checkout = () => {
   };
 
   const inputClass =
-    "w-full h-10 px-3 rounded-md border border-gray-300 bg-white text-sm text-gray-800 outline-none focus:border-[#f63b60] focus:ring-2 focus:ring-blue-100 transition";
+    "w-full h-10 px-3 rounded-md border border-gray-300 bg-white text-sm text-gray-800 outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-sky-100 transition";
   const labelClass = "block text-sm font-medium text-gray-700 pb-1.5";
 
   const savedAddresses = user?.addresses || [];
 
   return (
-    <div className="w-full bg-[#f6f6f5] min-h-[75vh] pb-12">
+    <div className="w-full bg-[#f0f9ff] min-h-[75vh] pb-12">
       <CheckoutSteps active={1} />
 
       <div className="w-full flex flex-col items-center py-6 sm:py-8 px-4">
@@ -407,7 +407,7 @@ const Checkout = () => {
                   <button
                     type="button"
                     onClick={() => setShowSavedAddresses((prev) => !prev)}
-                    className="text-sm sm:text-base font-medium text-gray-800 hover:text-[#f63b60] underline underline-offset-4 cursor-pointer transition"
+                    className="text-sm sm:text-base font-medium text-gray-800 hover:text-[#38bdf8] underline underline-offset-4 cursor-pointer transition"
                   >
                     {showSavedAddresses
                       ? "Hide saved addresses"
@@ -418,7 +418,7 @@ const Checkout = () => {
                     <button
                       type="button"
                       onClick={handleUseDefaultAddress}
-                      className="px-4 py-1.5 rounded-md border border-[#f63b60] text-[#f63b60] text-xs sm:text-sm font-semibold hover:bg-[#f63b60] hover:text-white transition cursor-pointer"
+                      className="px-4 py-1.5 rounded-md border border-[#38bdf8] text-[#38bdf8] text-xs sm:text-sm font-semibold hover:bg-[#38bdf8] hover:text-white transition cursor-pointer"
                     >
                       Use Default Address
                     </button>
@@ -439,8 +439,8 @@ const Checkout = () => {
                             onClick={() => applySavedAddress(addr)}
                             className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition ${
                               isSelected
-                                ? "border-[#f63b60] bg-sky-50/50"
-                                : "border-gray-200 hover:border-blue-300 bg-gray-50/50"
+                                ? "border-[#38bdf8] bg-sky-50/50"
+                                : "border-gray-200 hover:border-sky-300 bg-gray-50/50"
                             }`}
                           >
                             <input
@@ -448,7 +448,7 @@ const Checkout = () => {
                               name="savedAddress"
                               checked={isSelected}
                               onChange={() => applySavedAddress(addr)}
-                              className="mt-1 accent-[#f63b60]"
+                              className="mt-1 accent-[#38bdf8]"
                             />
                             <div className="flex-1 text-sm">
                               <div className="flex items-center gap-2">
@@ -457,7 +457,7 @@ const Checkout = () => {
                                 </span>
                                 {addr.addressType?.toLowerCase() ===
                                   "default" && (
-                                  <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-blue-100 text-[#f63b60]">
+                                  <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-sky-100 text-[#38bdf8]">
                                     Default
                                   </span>
                                 )}
@@ -525,7 +525,7 @@ const Checkout = () => {
               />
               <button
                 type="submit"
-                className="w-full h-10 border border-[#f63b60] text-center text-[#f63b60] font-semibold rounded-md hover:bg-[#f63b60] hover:text-white transition cursor-pointer"
+                className="w-full h-10 border border-[#38bdf8] text-center text-[#38bdf8] font-semibold rounded-md hover:bg-[#38bdf8] hover:text-white transition cursor-pointer"
               >
                 Apply code
               </button>

@@ -26,9 +26,9 @@ const StarRating = ({ rating = 4 }) => {
   for (let i = 1; i <= 5; i++) {
     stars.push(
       i <= rounded ? (
-        <AiFillStar key={i} className="text-amber-400 text-sm" />
+        <AiFillStar key={i} className="text-sky-400 text-sm" />
       ) : (
-        <AiOutlineStar key={i} className="text-amber-400 text-sm" />
+        <AiOutlineStar key={i} className="text-sky-400 text-sm" />
       )
     );
   }
@@ -48,7 +48,7 @@ const ProductNotFound = () => (
       </p>
       <Link
         to="/"
-        className="inline-block px-4 py-2 rounded-full bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold shadow-sm transition-all"
+        className="inline-block px-4 py-2 rounded-full bg-sky-400 hover:bg-sky-500 text-white text-sm font-semibold shadow-sm transition-all"
       >
         Back to Home
       </Link>
@@ -106,7 +106,7 @@ const ProductInfoTabs = ({ product, relatedCount }) => {
           >
             {tab.label}
             {activeTab === tab.key && (
-              <span className="absolute left-0 right-0 -bottom-[1px] h-0.5 bg-blue-500 rounded-full" />
+              <span className="absolute left-0 right-0 -bottom-[1px] h-0.5 bg-sky-400 rounded-full" />
             )}
           </button>
         ))}
@@ -120,13 +120,13 @@ const ProductInfoTabs = ({ product, relatedCount }) => {
               <img
                 src={getSellerAvatarSrc(product.shop)}
                 alt={product.shop?.name} nhgxctyujtyx
-                className="w-9 h-9 rounded-full object-cover border-2 border-blue-100 shadow-sm"
+                className="w-9 h-9 rounded-full object-cover border-2 border-sky-100 shadow-sm"
               />
               <div>
                 <Link
                   to={`/shop/${product.shop?._id || product.shopId || product.id}`}>
                   <h4
-                    className="font-semibold text-blue-500 text-sm">
+                    className="font-semibold text-sky-400 text-sm">
                     {product.shop?.name}
                   </h4>
                 </Link>
@@ -415,7 +415,7 @@ const ProductDetails = () => {
           <nav className="text-xs text-gray-500 mb-4">
             <ol className="flex flex-wrap items-center gap-1.5">
               <li>
-                <Link to="/" className="hover:text-blue-600 transition-colors">
+                <Link to="/" className="hover:text-sky-500 transition-colors">
                   Home
                 </Link>
               </li>
@@ -423,7 +423,7 @@ const ProductDetails = () => {
               <li>
                 <Link
                   to={`/products?category=${product.category}`}
-                  className="hover:text-blue-600 transition-colors"
+                  className="hover:text-sky-500 transition-colors"
                 >
                   {product.category}
                 </Link>
@@ -439,7 +439,7 @@ const ProductDetails = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Product Images */}
             <div className="bg-white rounded-2xl shadow-sm p-3 sm:p-4">
-              <div className="w-full max-w-sm mx-auto aspect-square rounded-xl overflow-hidden bg-blue-50 flex items-center justify-center">
+              <div className="w-full max-w-sm mx-auto aspect-square rounded-xl overflow-hidden bg-sky-50 flex items-center justify-center">
                 <img
                   src={mainImage}
                   alt={product.name}
@@ -455,8 +455,8 @@ const ProductDetails = () => {
                       key={idx}
                       onClick={() => setSelectedImage(src)}
                       className={`flex-shrink-0 w-12 h-12 rounded-lg overflow-hidden border-2 transition-all ${mainImage === src
-                        ? "border-blue-500 shadow-sm"
-                        : "border-transparent hover:border-blue-200"
+                        ? "border-sky-400 shadow-sm"
+                        : "border-transparent hover:border-sky-200"
                         }`}
                     >
                       <img
@@ -488,7 +488,7 @@ const ProductDetails = () => {
               </div>
 
               <div className="flex items-end gap-2 flex-wrap">
-                <span className="text-xl font-bold text-blue-600">
+                <span className="text-xl font-bold text-sky-500">
                   ${discPrice > 0 ? discPrice : origPrice}
                 </span>
                 {hasDiscount && (
@@ -505,11 +505,11 @@ const ProductDetails = () => {
 
               <div>
                 {product.stock > 0 ? (
-                  <span className="inline-block text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
+                  <span className="inline-block text-xs font-semibold text-sky-500 bg-sky-50 px-2 py-0.5 rounded-full">
                     In Stock ({product.stock} available)
                   </span>
                 ) : (
-                  <span className="inline-block text-xs font-semibold text-red-500 bg-red-50 px-2 py-0.5 rounded-full">
+                  <span className="inline-block text-xs font-semibold text-sky-500 bg-sky-50 px-2 py-0.5 rounded-full">
                     Out of Stock
                   </span>
                 )}
@@ -527,7 +527,7 @@ const ProductDetails = () => {
                 <div className="flex items-center border border-gray-200 rounded-full overflow-hidden shadow-sm">
                   <button
                     onClick={handleDecrease}
-                    className="px-3 py-1 text-sm font-bold text-blue-600 hover:bg-sky-50 transition-colors"
+                    className="px-3 py-1 text-sm font-bold text-sky-500 hover:bg-sky-50 transition-colors"
                   >
                     -
                   </button>
@@ -536,7 +536,7 @@ const ProductDetails = () => {
                   </span>
                   <button
                     onClick={handleIncrease}
-                    className="px-3 py-1 text-sm font-bold text-blue-600 hover:bg-sky-50 transition-colors"
+                    className="px-3 py-1 text-sm font-bold text-sky-500 hover:bg-sky-50 transition-colors"
                   >
                     +
                   </button>
@@ -547,7 +547,7 @@ const ProductDetails = () => {
               <div className="flex flex-col sm:flex-row gap-2 mt-2">
                 <button
                   disabled={product.stock === 0}
-                  className="flex-1 flex items-center justify-center gap-1.5 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-sm font-semibold py-2 rounded-full shadow-sm transition-all"
+                  className="flex-1 flex items-center justify-center gap-1.5 bg-sky-400 hover:bg-sky-500 disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-sm font-semibold py-2 rounded-full shadow-sm transition-all"
                   onClick={() => { addToCartHandler(product._id) 
                     
                   }}
@@ -560,7 +560,7 @@ const ProductDetails = () => {
                     navigate("/checkout")
                   }}
                   disabled={product.stock === 0}
-                  className="flex-1 bg-blue-400 hover:bg-blue-500 disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-sm font-semibold py-2 rounded-full shadow-sm transition-all"
+                  className="flex-1 bg-sky-400 hover:bg-sky-400 disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-sm font-semibold py-2 rounded-full shadow-sm transition-all"
                 >
                   Buy Now
                 </button>
@@ -568,12 +568,12 @@ const ProductDetails = () => {
                   type="button"
                   onClick={handleToggleWishlist}
                   aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
-                  className="flex items-center justify-center w-9 h-9 rounded-full border border-blue-200 hover:bg-sky-50 transition-all shadow-sm self-center sm:self-auto"
+                  className="flex items-center justify-center w-9 h-9 rounded-full border border-sky-200 hover:bg-sky-50 transition-all shadow-sm self-center sm:self-auto"
                 >
                   {isWishlisted ? (
-                    <AiFillHeart className="text-lg text-blue-600" />
+                    <AiFillHeart className="text-lg text-sky-500" />
                   ) : (
-                    <AiOutlineHeart className="text-lg text-blue-500" />
+                    <AiOutlineHeart className="text-lg text-sky-400" />
                   )}
                 </button>
               </div>
@@ -599,7 +599,7 @@ const ProductDetails = () => {
                 <button
                   type="button"
                   onClick={handleMessageSubmit}
-                  className="flex items-center gap-1.5 bg-white hover:bg-sky-50 text-blue-600 text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm border border-blue-200 transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 bg-white hover:bg-sky-50 text-sky-500 text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm border border-sky-200 transition-all cursor-pointer"
                 >
                   <AiOutlineMessage className="text-sm" />
                   Send Message

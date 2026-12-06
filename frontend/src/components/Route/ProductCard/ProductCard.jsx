@@ -98,7 +98,7 @@ const ProductCard = ({ data, addToCartHandler }) => {
         </div>
 
         {hasDiscount && (
-          <span className="absolute top-3 left-3 bg-red-500 text-white text-[11px] font-semibold px-2 py-1 rounded-full">
+          <span className="absolute top-3 left-3 bg-sky-500 text-white text-[11px] font-semibold px-2 py-1 rounded-full">
             -{discountPercent}%
           </span>
         )}
@@ -111,7 +111,7 @@ const ProductCard = ({ data, addToCartHandler }) => {
             onClick={handleToggleWishlist}
           >
             {isWishlisted ? (
-              <AiFillHeart size={16} className="text-red-500" />
+              <AiFillHeart size={16} className="text-sky-500" />
             ) : (
               <AiOutlineHeart size={16} className="text-gray-700" />
             )}
@@ -182,7 +182,7 @@ const ProductCard = ({ data, addToCartHandler }) => {
             className="p-2 -m-2"
           >
             {isWishlisted ? (
-              <AiFillHeart size={18} className="text-red-500" />
+              <AiFillHeart size={18} className="text-sky-500" />
             ) : (
               <AiOutlineHeart size={18} className="text-gray-600" />
             )}
@@ -210,7 +210,7 @@ const ProductCard = ({ data, addToCartHandler }) => {
 
 const IconButton = ({ children, onClick, label, active, to }) => {
   const className = `w-8 h-8 flex items-center justify-center rounded-full bg-white shadow-md hover:bg-gray-50 transition-colors ${
-    active ? "ring-1 ring-red-200" : ""
+    active ? "ring-1 ring-sky-200" : ""
   }`;
 
   if (to) {

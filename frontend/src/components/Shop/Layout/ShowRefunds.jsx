@@ -95,8 +95,8 @@ const ShowRefunds = () => {
             }
             className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border outline-none cursor-pointer transition ${
               currentStatus === "Refund Success"
-                ? "bg-blue-50 text-blue-700 border-blue-200"
-                : "bg-amber-50 text-amber-700 border-amber-200"
+                ? "bg-sky-50 text-sky-600 border-sky-200"
+                : "bg-sky-50 text-sky-600 border-sky-200"
             } disabled:opacity-50`}
           >
             {statusOptions.map((status) => (
@@ -148,7 +148,7 @@ const ShowRefunds = () => {
   }));
 
   return (
-    <div className="w-full overflow-x-auto bg-white rounded-xl border border-blue-100 shadow-sm">
+    <div className="w-full overflow-x-auto bg-white rounded-xl border border-sky-100 shadow-sm">
       <DataGrid
         rows={rows}
         columns={columns}

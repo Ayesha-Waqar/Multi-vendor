@@ -54,8 +54,8 @@ const ShowOrders = () => {
                  <span
           className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
             params.value === "Delivered"
-              ? "bg-blue-100 text-blue-700"
-              : "bg-blue-100 text-blue-700"
+              ? "bg-sky-100 text-sky-600"
+              : "bg-sky-100 text-sky-600"
           }`}
         >
           {params.value}
@@ -65,8 +65,8 @@ const ShowOrders = () => {
                  <span
           className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
             params.value === "Delivered"
-              ? "bg-blue-100 text-blue-700"
-              : "bg-blue-100 text-blue-700"
+              ? "bg-sky-100 text-sky-600"
+              : "bg-sky-100 text-sky-600"
           }`}
         >
           {params.value}
@@ -76,8 +76,8 @@ const ShowOrders = () => {
                  <span
           className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
             params.value === "Delivered"
-              ? "bg-blue-100 text-blue-700"
-              : "bg-blue-100 text-blue-700"
+              ? "bg-sky-100 text-sky-600"
+              : "bg-sky-100 text-sky-600"
           }`}
         >
           {params.value}
@@ -129,7 +129,7 @@ const ShowOrders = () => {
     })) || [];
 
   return (
-    <div className="w-full overflow-x-auto bg-white rounded-xl border border-blue-100 shadow-sm">
+    <div className="w-full overflow-x-auto bg-white rounded-xl border border-sky-100 shadow-sm">
       <DataGrid
         rows={rows}
         columns={columns}

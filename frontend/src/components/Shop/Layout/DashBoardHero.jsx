@@ -55,8 +55,8 @@ const DashBoardHero = () => {
             params.value === "Delivered"
               ? "text-green-600"
               : params.value === "Refund Success"
-              ? "text-blue-600"
-              : "text-blue-600"
+              ? "text-sky-500"
+              : "text-sky-500"
           }`}
         >
           {params.value}
@@ -85,7 +85,7 @@ const DashBoardHero = () => {
       renderCell: () => (
         <Link
           to="/dashboard-orders"
-          className="flex items-center justify-center h-full text-gray-600 hover:text-blue-600 transition"
+          className="flex items-center justify-center h-full text-gray-600 hover:text-sky-500 transition"
         >
           <AiOutlineArrowRight size={18} />
         </Link>
@@ -193,7 +193,7 @@ const DashBoardHero = () => {
         Latest Orders
       </h2>
 
-      <div className="bg-white rounded-xl border border-blue-100 shadow-sm overflow-x-auto">
+      <div className="bg-white rounded-xl border border-sky-100 shadow-sm overflow-x-auto">
         <DataGrid
           rows={rows}
           columns={columns}

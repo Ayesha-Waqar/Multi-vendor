@@ -172,7 +172,7 @@ const Header = ({ activeHeading }) => {
                   <img
                     src={user?.avatar?.url || "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?semt=ais_hybrid&w=740&q=80"}
                     alt={user?.name || "Profile"}
-                    className="w-9 h-9 rounded-full object-cover border-2 border-blue-500"
+                    className="w-9 h-9 rounded-full object-cover border-2 border-sky-400"
                   />
                 </Link>
               ) : (
@@ -249,10 +249,10 @@ const Header = ({ activeHeading }) => {
           <div className="relative w-full md:w-auto" ref={dropdownRef}>
             <div
               onClick={() => setDropDown(!dropDown)}
-              className="flex h-11 w-full md:w-auto items-center justify-between rounded-full border border-blue-200 bg-white px-4 shadow-sm cursor-pointer transition-all duration-300 hover:border-blue-500 hover:bg-sky-50 hover:shadow-md"
+              className="flex h-11 w-full md:w-auto items-center justify-between rounded-full border border-sky-200 bg-white px-4 shadow-sm cursor-pointer transition-all duration-300 hover:border-sky-400 hover:bg-sky-50 hover:shadow-md"
             >
               <div className="flex items-center gap-2">
-                <BiMenuAltLeft className="text-2xl text-blue-600" />
+                <BiMenuAltLeft className="text-2xl text-sky-500" />
                 <span className="text-sm font-semibold text-slate-700">
                   All Categories
                 </span>
@@ -319,7 +319,7 @@ const Header = ({ activeHeading }) => {
                 <img
                   src={user?.avatar?.url || "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?semt=ais_hybrid&w=740&q=80"}
                   alt={user?.name || "Profile"}
-                  className="w-10 h-10 rounded-full object-cover border-2 border-blue-500"
+                  className="w-10 h-10 rounded-full object-cover border-2 border-sky-400"
                 />
               </Link>
             ) : (

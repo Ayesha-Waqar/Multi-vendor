@@ -11,7 +11,7 @@ const OrderSuccessPage = () => {
   return (
     <div>
       <Header />
-      <div className="w-full bg-[#f6f6f5] min-h-[75vh] pb-14">
+      <div className="w-full bg-[#f0f9ff] min-h-[75vh] pb-14">
         <CheckoutSteps active={3} />
 
         <div className="max-w-xl mx-auto mt-8 px-4">
@@ -33,7 +33,7 @@ const OrderSuccessPage = () => {
             <div className="flex flex-col sm:flex-row gap-3 mt-7 w-full sm:w-auto">
               <Link
                 to="/profile"
-                className="px-6 py-2.5 rounded-md bg-[#f63b60] hover:bg-[#e02d50] text-white font-semibold transition text-center"
+                className="px-6 py-2.5 rounded-md bg-[#38bdf8] hover:bg-[#0ea5e9] text-white font-semibold transition text-center"
               >
                 View Orders
               </Link>

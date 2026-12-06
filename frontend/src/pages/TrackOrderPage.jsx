@@ -77,7 +77,7 @@ const TrackOrderPage = () => {
           <div className="mb-6 flex items-center justify-between">
             <Link
               to="/profile"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-blue-200 text-blue-600 font-semibold text-sm hover:bg-sky-50 transition shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-sky-200 text-sky-500 font-semibold text-sm hover:bg-sky-50 transition shadow-sm"
             >
               <AiOutlineArrowLeft size={16} />
               Back to Profile
@@ -85,11 +85,11 @@ const TrackOrderPage = () => {
           </div>
 
           {loading ? (
-            <div className="bg-white rounded-3xl border border-blue-100 shadow-lg p-12 text-center text-gray-500">
+            <div className="bg-white rounded-3xl border border-sky-100 shadow-lg p-12 text-center text-gray-500">
               Loading tracking details...
             </div>
           ) : !order ? (
-            <div className="bg-white rounded-3xl border border-blue-100 shadow-lg p-12 text-center">
+            <div className="bg-white rounded-3xl border border-sky-100 shadow-lg p-12 text-center">
               <h2 className="text-xl font-bold text-gray-800 mb-2">
                 Order Not Found
               </h2>
@@ -98,7 +98,7 @@ const TrackOrderPage = () => {
               </p>
               <Link
                 to="/profile"
-                className="inline-block px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-600 transition"
+                className="inline-block px-5 py-2.5 rounded-xl bg-sky-500 text-white text-sm font-semibold hover:bg-sky-500 transition"
               >
                 Go to Orders
               </Link>
@@ -106,8 +106,8 @@ const TrackOrderPage = () => {
           ) : (
             <div className="space-y-6">
               {/* Tracking Header & Stepper */}
-              <div className="bg-white rounded-3xl border border-blue-100 shadow-xl overflow-hidden">
-                <div className="bg-blue-600 text-white p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+              <div className="bg-white rounded-3xl border border-sky-100 shadow-xl overflow-hidden">
+                <div className="bg-sky-500 text-white p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center">
                       <MdOutlineTrackChanges size={24} />
@@ -121,7 +121,7 @@ const TrackOrderPage = () => {
                       </h1>
                     </div>
                   </div>
-                  <span className="px-4 py-1.5 rounded-full bg-white text-blue-600 text-xs font-bold">
+                  <span className="px-4 py-1.5 rounded-full bg-white text-sky-500 text-xs font-bold">
                     {order.status}
                   </span>
                 </div>
@@ -129,7 +129,7 @@ const TrackOrderPage = () => {
                 <div className="p-6 sm:p-8">
                   {order.status === "Processing refund" ||
                   order.status === "Refund Success" ? (
-                    <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-semibold text-center">
+                    <div className="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sky-600 text-sm font-semibold text-center">
                       Current Refund Status: {order.status}
                     </div>
                   ) : (
@@ -142,14 +142,14 @@ const TrackOrderPage = () => {
                             key={step}
                             className={`p-3 rounded-2xl border text-center transition ${
                               isDone
-                                ? "bg-blue-50 border-blue-300 text-blue-800"
+                                ? "bg-sky-50 border-sky-300 text-sky-600"
                                 : "bg-gray-50 border-gray-200 text-gray-400"
                             }`}
                           >
                             <div
                               className={`w-7 h-7 mx-auto mb-2 rounded-full flex items-center justify-center text-xs font-bold ${
                                 isDone
-                                  ? "bg-blue-600 text-white"
+                                  ? "bg-sky-500 text-white"
                                   : "bg-gray-200 text-gray-500"
                               }`}
                             >
@@ -167,8 +167,8 @@ const TrackOrderPage = () => {
               </div>
 
               {/* Order Details (same structure as receipt) */}
-              <div className="bg-white rounded-3xl border border-blue-100 shadow-lg overflow-hidden">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 sm:p-8 border-b border-dashed border-blue-200 bg-sky-50/30">
+              <div className="bg-white rounded-3xl border border-sky-100 shadow-lg overflow-hidden">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 sm:p-8 border-b border-dashed border-sky-200 bg-sky-50/30">
                   <div>
                     <h2 className="text-xs uppercase tracking-wider text-gray-400 font-bold mb-2">
                       Ordered By
@@ -223,13 +223,13 @@ const TrackOrderPage = () => {
                               <img
                                 src={getItemImage(item)}
                                 alt={item.name || "Product"}
-                                className="w-16 h-16 rounded-xl object-cover border border-blue-100 bg-gray-50"
+                                className="w-16 h-16 rounded-xl object-cover border border-sky-100 bg-gray-50"
                               />
                             </Link>
                             <div>
                               <Link
                                 to={`/product/${productSlug}`}
-                                className="font-semibold text-gray-900 hover:text-blue-600 transition"
+                                className="font-semibold text-gray-900 hover:text-sky-500 transition"
                               >
                                 {item.name || "Product"}
                               </Link>
@@ -240,7 +240,7 @@ const TrackOrderPage = () => {
                             </div>
                           </div>
 
-                          <span className="font-bold text-blue-700">
+                          <span className="font-bold text-sky-600">
                             US$ {(price * qty).toFixed(2)}
                           </span>
                         </div>
@@ -248,11 +248,11 @@ const TrackOrderPage = () => {
                     })}
                   </div>
 
-                  <div className="mt-4 pt-4 border-t border-blue-100 flex justify-between items-center">
+                  <div className="mt-4 pt-4 border-t border-sky-100 flex justify-between items-center">
                     <span className="text-sm font-semibold text-gray-600">
                       Total Amount
                     </span>
-                    <span className="text-xl font-bold text-blue-700">
+                    <span className="text-xl font-bold text-sky-600">
                       US$ {Number(order.totalPrice || 0).toFixed(2)}
                     </span>
                   </div>

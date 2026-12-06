@@ -93,7 +93,7 @@ const CreateEvent = () => {
     }
 
     return (
-        <div className="w-[95vw] sm:w-full max-w-2xl mx-auto bg-white rounded-2xl shadow-md border border-blue-100 p-5 sm:p-8">
+        <div className="w-[95vw] sm:w-full max-w-2xl mx-auto bg-white rounded-2xl shadow-md border border-sky-100 p-5 sm:p-8">
             <h3 className="text-lg sm:text-xl font-semibold text-black text-center mb-6">
                 Create Event
             </h3>
@@ -102,8 +102,8 @@ const CreateEvent = () => {
 
                 {/* Name */}
                 <div>
-                    <label className="block text-xs uppercase tracking-wide font-medium text-blue-600 mb-1.5">
-                        event Name <span className="text-red-500">*</span>
+                    <label className="block text-xs uppercase tracking-wide font-medium text-sky-500 mb-1.5">
+                        event Name <span className="text-sky-500">*</span>
                     </label>
                     <input
                         type="text"
@@ -111,14 +111,14 @@ const CreateEvent = () => {
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Enter your event name..."
                         required
-                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
+                        className="w-full rounded-lg border border-sky-100 bg-sky-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-sky-300 focus:bg-white transition-colors duration-150"
                     />
                 </div>
 
                 {/* Description */}
                 <div>
-                    <label className="block text-xs uppercase tracking-wide font-medium text-blue-600 mb-1.5">
-                        Description <span className="text-red-500">*</span>
+                    <label className="block text-xs uppercase tracking-wide font-medium text-sky-500 mb-1.5">
+                        Description <span className="text-sky-500">*</span>
                     </label>
                     <textarea
                         value={description}
@@ -126,20 +126,20 @@ const CreateEvent = () => {
                         placeholder="Enter your event description..."
                         required
                         rows={4}
-                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150 resize-none"
+                        className="w-full rounded-lg border border-sky-100 bg-sky-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-sky-300 focus:bg-white transition-colors duration-150 resize-none"
                     />
                 </div>
 
                 {/* Category */}
                 <div>
-                    <label className="block text-xs uppercase tracking-wide font-medium text-blue-500 mb-1.5">
-                        Category <span className="text-red-500">*</span>
+                    <label className="block text-xs uppercase tracking-wide font-medium text-sky-400 mb-1.5">
+                        Category <span className="text-sky-500">*</span>
                     </label>
                     <select
                         value={category}
                         onChange={(e) => setCategory(e.target.value)}
                         required
-                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
+                        className="w-full rounded-lg border border-sky-100 bg-sky-50/30 px-3.5 py-2.5 text-sm text-black outline-none focus:border-sky-300 focus:bg-white transition-colors duration-150"
                     >
                         <option value="" disabled>
                             Choose a category
@@ -154,7 +154,7 @@ const CreateEvent = () => {
 
                 {/* Tags */}
                 <div>
-                    <label className="block text-xs uppercase tracking-wide font-medium text-blue-500 mb-1.5">
+                    <label className="block text-xs uppercase tracking-wide font-medium text-sky-400 mb-1.5">
                         Tags
                     </label>
                     <input
@@ -162,14 +162,14 @@ const CreateEvent = () => {
                         value={tags}
                         onChange={(e) => setTags(e.target.value)}
                         placeholder="Enter event tags..."
-                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
+                        className="w-full rounded-lg border border-sky-100 bg-sky-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-sky-300 focus:bg-white transition-colors duration-150"
                     />
                 </div>
 
                 {/* Prices */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                     <div>
-                        <label className="block text-xs uppercase tracking-wide font-medium text-blue-600 mb-1.5">
+                        <label className="block text-xs uppercase tracking-wide font-medium text-sky-500 mb-1.5">
                             Original Price
                         </label>
                         <input
@@ -177,12 +177,12 @@ const CreateEvent = () => {
                             value={originalPrice}
                             onChange={(e) => setOriginalPrice(e.target.value)}
                             placeholder="0"
-                            className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
+                            className="w-full rounded-lg border border-sky-100 bg-sky-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-sky-300 focus:bg-white transition-colors duration-150"
                         />
                     </div>
                     <div>
-                        <label className="block text-xs uppercase tracking-wide font-medium text-blue-600 mb-1.5">
-                            Discount Price <span className="text-red-500">*</span>
+                        <label className="block text-xs uppercase tracking-wide font-medium text-sky-500 mb-1.5">
+                            Discount Price <span className="text-sky-500">*</span>
                         </label>
                         <input
                             type="number"
@@ -190,15 +190,15 @@ const CreateEvent = () => {
                             onChange={(e) => setDiscountPrice(e.target.value)}
                             placeholder="0"
                             required
-                            className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
+                            className="w-full rounded-lg border border-sky-100 bg-sky-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-sky-300 focus:bg-white transition-colors duration-150"
                         />
                     </div>
                 </div>
 
                 {/* Stock */}
                 <div>
-                    <label className="block text-xs uppercase tracking-wide font-medium text-blue-500 mb-1.5">
-                        event Stock <span className="text-red-500">*</span>
+                    <label className="block text-xs uppercase tracking-wide font-medium text-sky-400 mb-1.5">
+                        event Stock <span className="text-sky-500">*</span>
                     </label>
                     <input
                         type="number"
@@ -206,12 +206,12 @@ const CreateEvent = () => {
                         onChange={(e) => setStock(e.target.value<0?  0: e.target.value)}
                         placeholder="0"
                         required
-                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
+                        className="w-full rounded-lg border border-sky-100 bg-sky-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-sky-300 focus:bg-white transition-colors duration-150"
                     />
                 </div>
                 {/* sold out  */}
                  <div>
-                    <label className="block text-xs uppercase tracking-wide font-medium text-blue-500 mb-1.5">
+                    <label className="block text-xs uppercase tracking-wide font-medium text-sky-400 mb-1.5">
                         Event Sold Out  
                     </label>
                     <input
@@ -220,7 +220,7 @@ const CreateEvent = () => {
                         onChange={(e) => setSoldOut(e.target.value<0?  0: e.target.value)}
                         placeholder="0"
                         required
-                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
+                        className="w-full rounded-lg border border-sky-100 bg-sky-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-sky-300 focus:bg-white transition-colors duration-150"
                     />
                 </div>
                 {/* Start & End Date */}
@@ -228,8 +228,8 @@ const CreateEvent = () => {
 
                     {/* Start Date */}
                     <div>
-                        <label className="block text-xs uppercase tracking-wide font-medium text-blue-500 mb-1.5">
-                            Start Date <span className="text-red-500">*</span>
+                        <label className="block text-xs uppercase tracking-wide font-medium text-sky-400 mb-1.5">
+                            Start Date <span className="text-sky-500">*</span>
                         </label>
 
                         <input
@@ -238,14 +238,14 @@ const CreateEvent = () => {
                             onChange={(e) => setStartDate(e.target.value)}
                             required
                              min={today}
-                            className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
+                            className="w-full rounded-lg border border-sky-100 bg-sky-50/30 px-3.5 py-2.5 text-sm text-black outline-none focus:border-sky-300 focus:bg-white transition-colors duration-150"
                         />
                     </div>
 
                     {/* End Date */}
                     <div>
-                        <label className="block text-xs uppercase tracking-wide font-medium text-blue-500 mb-1.5">
-                            End Date <span className="text-red-500">*</span>
+                        <label className="block text-xs uppercase tracking-wide font-medium text-sky-400 mb-1.5">
+                            End Date <span className="text-sky-500">*</span>
                         </label>
 
                         <input
@@ -254,7 +254,7 @@ const CreateEvent = () => {
                             onChange={(e) => setEndDate(e.target.value)}
                             required
                             min={startDate || today}
-                            className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
+                            className="w-full rounded-lg border border-sky-100 bg-sky-50/30 px-3.5 py-2.5 text-sm text-black outline-none focus:border-sky-300 focus:bg-white transition-colors duration-150"
                         />
                     </div>
 
@@ -262,8 +262,8 @@ const CreateEvent = () => {
 
                 {/* Image Upload */}
                 <div>
-                    <label className="block text-xs uppercase tracking-wide font-medium text-blue-500 mb-1.5">
-                        Upload Images <span className="text-red-500">*</span>
+                    <label className="block text-xs uppercase tracking-wide font-medium text-sky-400 mb-1.5">
+                        Upload Images <span className="text-sky-500">*</span>
                     </label>
 
                     {images && images.length > 0 && (
@@ -271,7 +271,7 @@ const CreateEvent = () => {
                             {images.map((img, index) => (
                                 <div
                                     key={index}
-                                    className="relative h-20 w-20 rounded-lg overflow-hidden border border-blue-100"
+                                    className="relative h-20 w-20 rounded-lg overflow-hidden border border-sky-100"
                                 >
                                     <img
                                         src={URL.createObjectURL(img)}
@@ -292,7 +292,7 @@ const CreateEvent = () => {
 
                     <label
                         htmlFor="upload"
-                        className="flex flex-col items-center justify-center gap-2 w-full rounded-lg border-2 border-dashed border-blue-200 bg-blue-50/30 py-6 cursor-pointer hover:bg-blue-50 transition-colors duration-150"
+                        className="flex flex-col items-center justify-center gap-2 w-full rounded-lg border-2 border-dashed border-sky-200 bg-sky-50/30 py-6 cursor-pointer hover:bg-sky-50 transition-colors duration-150"
                     >
                         <span className="text-xs text-black/40">
                             {images && images.length > 0

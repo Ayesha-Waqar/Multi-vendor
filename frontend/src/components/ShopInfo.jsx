@@ -35,7 +35,7 @@ const ShopInfo = ({ shopData }) => {
 
 
   return (
-    <div className="w-full mx-auto bg-white rounded-2xl shadow-md border border-blue-100 overflow-hidden">
+    <div className="w-full mx-auto bg-white rounded-2xl shadow-md border border-sky-100 overflow-hidden">
       <div className="bg-sky-50 px-6 pt-8 pb-6 flex flex-col items-center text-center">
         <img
           src={shopData?.avatar?.url}
@@ -50,30 +50,30 @@ const ShopInfo = ({ shopData }) => {
         </p>
       </div>
 
-      <div className="divide-y divide-blue-50">
+      <div className="divide-y divide-sky-50">
         <div className="px-6 py-4">
-          <h5 className="text-xs uppercase tracking-wide font-medium text-blue-600">Address</h5>
+          <h5 className="text-xs uppercase tracking-wide font-medium text-sky-500">Address</h5>
           <h4 className="mt-1 text-sm sm:text-base text-black">{shopData?.address}</h4>
         </div>
 
         <div className="px-6 py-4">
-          <h5 className="text-xs uppercase tracking-wide font-medium text-blue-600">Phone Number</h5>
+          <h5 className="text-xs uppercase tracking-wide font-medium text-sky-500">Phone Number</h5>
           <h4 className="mt-1 text-sm sm:text-base text-black">{shopData?.phoneNumber}</h4>
         </div>
 
         <div className="px-6 py-4 flex items-center justify-between gap-4">
           <div>
-            <h5 className="text-xs uppercase tracking-wide font-medium text-blue-500">Total Products</h5>
+            <h5 className="text-xs uppercase tracking-wide font-medium text-sky-400">Total Products</h5>
             <h4 className="mt-1 text-sm sm:text-base text-black">{products?.length ?? 0}</h4>
           </div>
           <div className="text-right">
-            <h5 className="text-xs uppercase tracking-wide font-medium text-blue-500">Shop Ratings</h5>
+            <h5 className="text-xs uppercase tracking-wide font-medium text-sky-400">Shop Ratings</h5>
             <h4 className="mt-1 text-sm sm:text-base text-black">{shopData?.ratings ?? "N/A"}</h4>
           </div>
         </div>
 
         <div className="px-6 py-4">
-          <h5 className="text-xs uppercase tracking-wide font-medium text-blue-600">Joined On</h5>
+          <h5 className="text-xs uppercase tracking-wide font-medium text-sky-500">Joined On</h5>
           <h4 className="mt-1 text-sm sm:text-base text-black">
             {shopData?.createdAt ? shopData.createdAt.slice(0, 10) : "-"}
           </h4>
@@ -85,7 +85,7 @@ const ShopInfo = ({ shopData }) => {
         <div className="px-6 py-5 flex flex-col sm:flex-row gap-3 bg-black/[0.02]">
           <button
             onClick={() => navigate("/dashboard-settings")}
-            className="flex-1 rounded-lg bg-blue-200 hover:bg-blue-300 text-black text-sm font-medium py-2.5 transition-colors duration-150 cursor-pointer"
+            className="flex-1 rounded-lg bg-sky-200 hover:bg-sky-300 text-black text-sm font-medium py-2.5 transition-colors duration-150 cursor-pointer"
           >
             Edit Shop
           </button>

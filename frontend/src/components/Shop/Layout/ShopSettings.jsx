@@ -66,7 +66,7 @@ const ShopSettings = () => {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto bg-white rounded-2xl border border-blue-100 shadow-lg p-6 sm:p-8">
+    <div className="w-full max-w-2xl mx-auto bg-white rounded-2xl border border-sky-100 shadow-lg p-6 sm:p-8">
       <h2 className="text-2xl font-bold text-gray-900 mb-1">Edit Shop</h2>
       <p className="text-sm text-gray-500 mb-6">
         Update your shop details and profile picture.
@@ -82,11 +82,11 @@ const ShopSettings = () => {
                 "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg"
               }
               alt={name || "Shop"}
-              className="w-28 h-28 rounded-full object-cover border-4 border-blue-100 shadow-sm"
+              className="w-28 h-28 rounded-full object-cover border-4 border-sky-100 shadow-sm"
             />
             <label
               htmlFor="shop-avatar-input"
-              className="absolute bottom-0 right-0 w-9 h-9 rounded-full bg-blue-600 hover:bg-blue-600 text-white flex items-center justify-center cursor-pointer shadow-md transition"
+              className="absolute bottom-0 right-0 w-9 h-9 rounded-full bg-sky-500 hover:bg-sky-500 text-white flex items-center justify-center cursor-pointer shadow-md transition"
             >
               <AiOutlineCamera size={18} />
               <input
@@ -110,7 +110,7 @@ const ShopSettings = () => {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Enter shop name"
-            className="w-full px-4 py-2.5 rounded-xl border border-blue-200 focus:border-blue-400 outline-none text-sm"
+            className="w-full px-4 py-2.5 rounded-xl border border-sky-200 focus:border-sky-400 outline-none text-sm"
           />
         </div>
 
@@ -123,7 +123,7 @@ const ShopSettings = () => {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Describe your shop..."
-            className="w-full px-4 py-2.5 rounded-xl border border-blue-200 focus:border-blue-400 outline-none text-sm"
+            className="w-full px-4 py-2.5 rounded-xl border border-sky-200 focus:border-sky-400 outline-none text-sm"
           />
         </div>
 
@@ -137,7 +137,7 @@ const ShopSettings = () => {
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             placeholder="Enter shop address"
-            className="w-full px-4 py-2.5 rounded-xl border border-blue-200 focus:border-blue-400 outline-none text-sm"
+            className="w-full px-4 py-2.5 rounded-xl border border-sky-200 focus:border-sky-400 outline-none text-sm"
           />
         </div>
 
@@ -152,7 +152,7 @@ const ShopSettings = () => {
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
               placeholder="Enter phone number"
-              className="w-full px-4 py-2.5 rounded-xl border border-blue-200 focus:border-blue-400 outline-none text-sm"
+              className="w-full px-4 py-2.5 rounded-xl border border-sky-200 focus:border-sky-400 outline-none text-sm"
             />
           </div>
 
@@ -166,7 +166,7 @@ const ShopSettings = () => {
               value={zipCode}
               onChange={(e) => setZipCode(e.target.value)}
               placeholder="Enter zip code"
-              className="w-full px-4 py-2.5 rounded-xl border border-blue-200 focus:border-blue-400 outline-none text-sm"
+              className="w-full px-4 py-2.5 rounded-xl border border-sky-200 focus:border-sky-400 outline-none text-sm"
             />
           </div>
         </div>
@@ -174,7 +174,7 @@ const ShopSettings = () => {
         <button
           type="submit"
           disabled={saving}
-          className="w-full py-3 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-md hover:shadow-lg transition disabled:opacity-50 cursor-pointer"
+          className="w-full py-3 rounded-xl bg-sky-500 text-white font-bold text-sm shadow-md hover:shadow-lg transition disabled:opacity-50 cursor-pointer"
         >
           {saving ? "Updating..." : "Update Shop"}
         </button>

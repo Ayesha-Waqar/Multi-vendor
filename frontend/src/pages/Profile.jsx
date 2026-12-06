@@ -17,7 +17,7 @@ const Profile = () => {
 
             {/* Sidebar */}
             <div className="w-full lg:w-[28%]">
-              <div className="bg-white border border-blue-100 rounded-3xl shadow-lg p-5 hover:shadow-xl transition-all duration-300">
+              <div className="bg-white border border-sky-100 rounded-3xl shadow-lg p-5 hover:shadow-xl transition-all duration-300">
                 <ProfileSideBar
                   active={active}
                   setActive={setActive}
@@ -29,7 +29,7 @@ const Profile = () => {
 
             {/* Main Content */}
             <div className="w-full lg:w-[72%]">
-              <div className="bg-white border border-blue-100 rounded-3xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 min-h-[75vh]">
+              <div className="bg-white border border-sky-100 rounded-3xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 min-h-[75vh]">
                 <ProfileContent active={active} />
               </div>
             </div>

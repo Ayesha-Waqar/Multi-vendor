@@ -129,13 +129,13 @@ const SingleCart = ({ item, onUpdateQuantity, onRemove, onCloseCart }) => {
   }, [item]);
 
   return (
-    <div className="relative flex gap-4 border border-blue-100 rounded-xl p-3 bg-white shadow-sm hover:shadow-md transition">
+    <div className="relative flex gap-4 border border-sky-100 rounded-xl p-3 bg-white shadow-sm hover:shadow-md transition">
       {/* Direct Remove Button */}
       <button
         type="button"
         onClick={() => onRemove(item)}
         aria-label="Remove item"
-        className="absolute top-2 right-2 w-7 h-7 rounded-full bg-sky-50 hover:bg-red-500 hover:text-white transition flex items-center justify-center text-gray-400"
+        className="absolute top-2 right-2 w-7 h-7 rounded-full bg-sky-50 hover:bg-sky-500 hover:text-white transition flex items-center justify-center text-gray-400"
       >
         <AiOutlineClose size={14} />
       </button>
@@ -144,7 +144,7 @@ const SingleCart = ({ item, onUpdateQuantity, onRemove, onCloseCart }) => {
       <Link
         to={`/product/${productSlug}`}
         onClick={onCloseCart}
-        className="w-24 h-24 rounded-lg overflow-hidden border border-blue-100 flex-shrink-0 bg-gray-50 flex items-center justify-center"
+        className="w-24 h-24 rounded-lg overflow-hidden border border-sky-100 flex-shrink-0 bg-gray-50 flex items-center justify-center"
       >
         {image ? (
           <img
@@ -166,7 +166,7 @@ const SingleCart = ({ item, onUpdateQuantity, onRemove, onCloseCart }) => {
           <Link
             to={`/product/${productSlug}`}
             onClick={onCloseCart}
-            className="font-semibold text-sm line-clamp-2 text-gray-800 hover:text-blue-500 transition leading-snug"
+            className="font-semibold text-sm line-clamp-2 text-gray-800 hover:text-sky-400 transition leading-snug"
             title={productName}
           >
             {productName}
@@ -179,7 +179,7 @@ const SingleCart = ({ item, onUpdateQuantity, onRemove, onCloseCart }) => {
           )}
 
           <div className="flex items-baseline gap-2 mt-1.5">
-            <span className="text-base font-bold text-blue-500">
+            <span className="text-base font-bold text-sky-400">
               Rs. {price.toLocaleString()}
             </span>
             {quantity > 1 && (
@@ -196,7 +196,7 @@ const SingleCart = ({ item, onUpdateQuantity, onRemove, onCloseCart }) => {
             type="button"
             onClick={() => onUpdateQuantity(item, quantity - 1)}
             aria-label="Decrease quantity"
-            className="w-7 h-7 rounded border border-blue-200 hover:bg-blue-100 flex items-center justify-center text-gray-700 transition"
+            className="w-7 h-7 rounded border border-sky-200 hover:bg-sky-100 flex items-center justify-center text-gray-700 transition"
           >
             <AiOutlineMinus size={12} />
           </button>
@@ -210,17 +210,17 @@ const SingleCart = ({ item, onUpdateQuantity, onRemove, onCloseCart }) => {
             onClick={() => onUpdateQuantity(item, quantity + 1)}
             disabled={Boolean(item.stock && quantity >= item.stock)}
             aria-label="Increase quantity"
-            className={`w-7 h-7 rounded border border-blue-200 flex items-center justify-center text-gray-700 transition ${
+            className={`w-7 h-7 rounded border border-sky-200 flex items-center justify-center text-gray-700 transition ${
               item.stock && quantity >= item.stock
                 ? "opacity-40 cursor-not-allowed bg-gray-100"
-                : "hover:bg-blue-100"
+                : "hover:bg-sky-100"
             }`}
           >
             <AiOutlinePlus size={12} />
           </button>
 
           {item.stock && quantity >= item.stock && (
-            <span className="text-[11px] text-red-500 font-medium">
+            <span className="text-[11px] text-sky-500 font-medium">
               Max stock
             </span>
           )}
@@ -356,10 +356,10 @@ const Cart = ({ setOpenCart }) => {
       {/* Drawer */}
       <div className="fixed top-0 right-0 h-screen w-full sm:w-[420px] bg-sky-50 shadow-2xl z-50 flex flex-col animate-[slideIn_.3s_ease]">
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-blue-200 bg-white">
+        <div className="flex items-center justify-between p-5 border-b border-sky-200 bg-white">
           <div className="flex items-center gap-2">
-            <IoBagHandleOutline size={22} className="text-blue-500" />
-            <h2 className="text-lg font-bold text-blue-500">
+            <IoBagHandleOutline size={22} className="text-sky-400" />
+            <h2 className="text-lg font-bold text-sky-400">
               Shopping Cart ({itemCount})
             </h2>
           </div>
@@ -368,7 +368,7 @@ const Cart = ({ setOpenCart }) => {
             type="button"
             onClick={() => setOpenCart(false)}
             aria-label="Close cart"
-            className="w-10 h-10 rounded-full hover:bg-blue-100 flex items-center justify-center transition text-gray-700"
+            className="w-10 h-10 rounded-full hover:bg-sky-100 flex items-center justify-center transition text-gray-700"
           >
             <AiOutlineClose size={20} />
           </button>
@@ -377,7 +377,7 @@ const Cart = ({ setOpenCart }) => {
         {cartItems.length === 0 ? (
           /* Empty Cart State */
           <div className="flex-1 flex flex-col items-center justify-center text-center px-6">
-            <div className="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mb-4 text-blue-400">
+            <div className="w-20 h-20 bg-sky-50 rounded-full flex items-center justify-center mb-4 text-sky-400">
               <IoBagHandleOutline size={40} />
             </div>
 
@@ -412,10 +412,10 @@ const Cart = ({ setOpenCart }) => {
             </div>
 
             {/* Footer */}
-            <div className="border-t border-blue-200 p-5 bg-white">
+            <div className="border-t border-sky-200 p-5 bg-white">
               <div className="flex justify-between items-center text-base font-bold mb-4 text-gray-900">
                 <span>Subtotal</span>
-                <span className="text-lg text-blue-500">
+                <span className="text-lg text-sky-400">
                   Rs. {total.toLocaleString()}
                 </span>
               </div>
@@ -423,7 +423,7 @@ const Cart = ({ setOpenCart }) => {
               <button
                 type="button"
                 onClick={() => goTo("/checkout")}
-                className="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg font-semibold shadow-sm hover:shadow transition active:scale-[0.99]"
+                className="w-full bg-sky-400 hover:bg-sky-500 text-white py-3 rounded-lg font-semibold shadow-sm hover:shadow transition active:scale-[0.99]"
               >
                 Proceed to Checkout
               </button>
@@ -431,7 +431,7 @@ const Cart = ({ setOpenCart }) => {
               <button
                 type="button"
                 onClick={() => goTo("/products")}
-                className="w-full mt-2.5 border border-blue-300 text-gray-700 py-2.5 rounded-lg font-medium hover:bg-sky-50 transition"
+                className="w-full mt-2.5 border border-sky-300 text-gray-700 py-2.5 rounded-lg font-medium hover:bg-sky-50 transition"
               >
                 Continue Shopping
               </button>

@@ -15,7 +15,7 @@ input,select{
   outline: none;
 }
 .batch_heart{
-  background: tomato;
+  background: #38bdf8;
   width: 15px;
   height: 15px;
   display: flex;

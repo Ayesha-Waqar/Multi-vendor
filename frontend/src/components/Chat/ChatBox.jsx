@@ -21,6 +21,7 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
   const [newMessage, setNewMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [onlineUsers, setOnlineUsers] = useState([]);
+  const [socketConnected, setSocketConnected] = useState(false);
 
   const socketRef = useRef(null);
   const activeChatIdRef = useRef(null);
@@ -39,7 +40,14 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
     });
     socketRef.current = socket;
 
-    socket.emit("addUser", currentUserId);
+    socket.on("connect", () => {
+      setSocketConnected(true);
+      socket.emit("addUser", currentUserId);
+    });
+
+    socket.on("disconnect", () => {
+      setSocketConnected(false);
+    });
 
     socket.on("getUsers", (users) => {
       setOnlineUsers(users || []);
@@ -99,7 +107,7 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
     fetchConversations();
   }, [currentUserId, role, initialConvId]);
 
-  // Load initial messages when active conversation changes
+  // Load initial messages when active conversation changes + fallback poll if socket isn't connected
   useEffect(() => {
     if (!activeChat?._id) return;
 
@@ -115,7 +123,11 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
     };
 
     fetchMessages();
-  }, [activeChat?._id]);
+    if (socketConnected) return;
+
+    const timer = setInterval(fetchMessages, 4000);
+    return () => clearInterval(timer);
+  }, [activeChat?._id, socketConnected]);
 
   // Scroll to latest message
   useEffect(() => {
@@ -166,10 +178,10 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-blue-100 shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-3 min-h-[75vh] md:h-[75vh]">
+    <div className="bg-white rounded-2xl border border-sky-100 shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-3 min-h-[75vh] md:h-[75vh]">
       {/* Conversations Sidebar */}
-      <div className="border-b md:border-b-0 md:border-r border-blue-100 max-h-60 md:max-h-none overflow-y-auto">
-        <div className="p-4 border-b border-blue-100 bg-sky-50/40">
+      <div className="border-b md:border-b-0 md:border-r border-sky-100 max-h-60 md:max-h-none overflow-y-auto">
+        <div className="p-4 border-b border-sky-100 bg-sky-50/40">
           <h2 className="text-lg font-bold text-gray-900">
             {role === "seller" ? "Customer Messages" : "My Messages"}
           </h2>
@@ -190,14 +202,14 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
                   type="button"
                   onClick={() => setActiveChat(conv)}
                   className={`w-full text-left p-4 flex items-center gap-3 transition cursor-pointer ${
-                    isSelected ? "bg-blue-50" : "hover:bg-sky-50/40"
+                    isSelected ? "bg-sky-50" : "hover:bg-sky-50/40"
                   }`}
                 >
                   <div className="relative shrink-0">
                     <img
                       src={conv.partner?.avatar?.url || DEFAULT_AVATAR}
                       alt={conv.partner?.name || "Chat"}
-                      className="w-10 h-10 rounded-full object-cover border border-blue-100"
+                      className="w-10 h-10 rounded-full object-cover border border-sky-100"
                     />
                     {online && (
                       <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-green-500 border-2 border-white" />
@@ -227,7 +239,7 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
         ) : (
           <>
             {/* Chat Header */}
-            <div className="p-4 border-b border-blue-100 flex items-center gap-3 bg-sky-50">
+            <div className="p-4 border-b border-sky-100 flex items-center gap-3 bg-sky-50">
               <img
                 src={activeChat.partner?.avatar?.url || DEFAULT_AVATAR}
                 alt={activeChat.partner?.name}
@@ -264,15 +276,15 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
                       <div
                         className={`max-w-[75%] px-4 py-2.5 rounded-2xl text-sm shadow-sm ${
                           isMine
-                            ? "bg-blue-600 text-white rounded-br-none"
-                            : "bg-white text-gray-800 border border-blue-100 rounded-bl-none"
+                            ? "bg-sky-500 text-white rounded-br-none"
+                            : "bg-white text-gray-800 border border-sky-100 rounded-bl-none"
                         }`}
                       >
                         <p className="break-words">{msg.text}</p>
                         {msg.createdAt && (
                           <p
                             className={`text-[10px] mt-1 ${
-                              isMine ? "text-blue-100" : "text-gray-400"
+                              isMine ? "text-sky-100" : "text-gray-400"
                             }`}
                           >
                             {new Date(msg.createdAt).toLocaleTimeString([], {
@@ -292,19 +304,19 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
             {/* Text Input */}
             <form
               onSubmit={handleSend}
-              className="p-3 border-t border-blue-100 bg-white flex items-center gap-2"
+              className="p-3 border-t border-sky-100 bg-white flex items-center gap-2"
             >
               <input
                 type="text"
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 placeholder="Type your message..."
-                className="flex-1 px-4 py-2.5 rounded-xl border border-blue-200 focus:border-blue-400 outline-none text-sm"
+                className="flex-1 px-4 py-2.5 rounded-xl border border-sky-200 focus:border-sky-400 outline-none text-sm"
               />
               <button
                 type="submit"
                 disabled={sending || !newMessage.trim()}
-                className="px-4 py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-sm inline-flex items-center gap-1.5 hover:shadow-md transition disabled:opacity-50 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-sky-500 text-white font-semibold text-sm inline-flex items-center gap-1.5 hover:shadow-md transition disabled:opacity-50 cursor-pointer"
               >
                 <AiOutlineSend size={16} />
                 Send

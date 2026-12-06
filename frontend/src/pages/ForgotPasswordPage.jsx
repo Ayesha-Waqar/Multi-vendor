@@ -48,7 +48,7 @@ const ForgotPasswordPage = ({ isSeller = false }) => {
               </p>
               <Link
                 to={isSeller ? "/shop-login" : "/Login"}
-                className="inline-block w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition"
+                className="inline-block w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-semibold transition"
               >
                 Back to Login
               </Link>
@@ -78,7 +78,7 @@ const ForgotPasswordPage = ({ isSeller = false }) => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 rounded-xl bg-blue-600 text-white font-semibold text-sm shadow-md hover:shadow-lg transition disabled:opacity-50 cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-sky-500 text-white font-semibold text-sm shadow-md hover:shadow-lg transition disabled:opacity-50 cursor-pointer"
               >
                 {loading ? "Sending..." : "Send Verification Link"}
               </button>
@@ -86,7 +86,7 @@ const ForgotPasswordPage = ({ isSeller = false }) => {
               <div className="text-center text-sm">
                 <Link
                   to={isSeller ? "/shop-login" : "/Login"}
-                  className="font-medium text-blue-600 hover:underline"
+                  className="font-medium text-sky-500 hover:underline"
                 >
                   Back to Login
                 </Link>

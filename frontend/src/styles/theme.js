@@ -16,20 +16,20 @@ export const ui = {
   hint: "text-xs text-gray-500 mt-1",
 
   input:
-    "w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none transition",
+    "w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none transition",
   select:
-    "w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none",
+    "w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none",
   textarea:
-    "w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none resize-y min-h-[100px]",
+    "w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none resize-y min-h-[100px]",
 
   btnPrimary:
-    "inline-flex items-center justify-center gap-2 rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 focus:ring-2 focus:ring-teal-600/30 transition disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-600 focus:ring-2 focus:ring-sky-500/30 transition disabled:opacity-50",
   btnSecondary:
     "inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition",
   btnDanger:
-    "inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700 transition",
+    "inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-600 transition",
   btnAccent:
-    "inline-flex items-center justify-center gap-2 rounded-lg bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-600 transition",
+    "inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-500 transition",
 
   badge: "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
   badgeGreen: "bg-green-100 text-green-800",
@@ -39,7 +39,7 @@ export const ui = {
   sidebarLink:
     "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-100 transition w-full",
   sidebarLinkActive:
-    "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold bg-teal-700 text-white shadow-sm w-full",
+    "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold bg-sky-600 text-white shadow-sm w-full",
 
   tableWrap: "bg-white rounded-xl border border-gray-200 overflow-hidden",
   empty: "text-center py-12 text-gray-500 text-sm",
