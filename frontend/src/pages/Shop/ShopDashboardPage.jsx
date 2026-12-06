@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import DashBoardHeader from "../../components/Shop/Layout/DashBoardHeader.jsx";
 import DashBoardSideBar from "../../components/Shop/Layout/DashBoardSideBar.jsx";
+import DashBoardHero from "../../components/Shop/Layout/DashBoardHero.jsx";
 
 const ShopDashboardPage = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,6 +32,7 @@ const ShopDashboardPage = () => {
     "
   >
     {/* Dashboard content */}
+    <DashBoardHero />
   </main>
 
 </div>
