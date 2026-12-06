@@ -8,6 +8,7 @@ import CreateShopCoupens from "../pages/Shop/CreateShopCoupens.jsx"
 import AllShopOrders from "../pages/Shop/AllShopOrders.jsx"
 import ShopRefunds from "../pages/Shop/ShopRefunds.jsx"
 import ShopSettingsPage from "../pages/Shop/ShopSettingsPage.jsx"
+import ShopWithdrawMoneyPage from "../pages/Shop/ShopWithdrawMoneyPage.jsx"
 export  {
     ShopHomePage,
     ShopDashboardPage,
@@ -18,5 +19,6 @@ export  {
     CreateShopCoupens,
     AllShopOrders,
     ShopRefunds,
-    ShopSettingsPage
+    ShopSettingsPage,
+    ShopWithdrawMoneyPage
 }
