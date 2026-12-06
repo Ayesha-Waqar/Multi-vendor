@@ -22,6 +22,7 @@ const eventRouter = require("./controllers/eventController");
 const coupenCodeRouter = require("./controllers/coupenCodeController");
 const paymentRouter = require("./controllers/paymentController");
 const orderRouter = require("./controllers/orderController");
+const messageRouter = require("./controllers/messageController");
 
 
 const app= express()
@@ -55,6 +56,7 @@ app.use("/api/v2/event" , eventRouter)
 app.use("/api/v2/coupen" , coupenCodeRouter)
 app.use("/api/v2/payment" , paymentRouter)
 app.use("/api/v2/order" , orderRouter)
+app.use("/api/v2/message" , messageRouter)
 
 
 

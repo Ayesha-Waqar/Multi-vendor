@@ -5,7 +5,9 @@ import { getAllEvents } from "../redux/actions/event";
 import { getAllProducts } from "../redux/actions/product";
 import { addToCart } from "../redux/actions/cart";
 import { addToWishlist, removeFromWishlist } from "../redux/actions/wishlist";
+import axios from "axios";
 import { toast } from 'react-hot-toast'
+import { server } from "../server";
 import {
   AiFillStar,
   AiOutlineStar,
@@ -252,6 +254,30 @@ const ProductDetails = () => {
   const { allEvents, events } = useSelector((state) => state.events || {});
   const { cart } = useSelector((state) => state.cart || {});
   const { wishlist } = useSelector((state) => state.wishlist || {});
+  const { user, isAuthenticated } = useSelector((state) => state.user || {});
+
+  const handleMessageSubmit = async () => {
+    if (!isAuthenticated || !user?._id) {
+      toast.error("Please login to send a message");
+      navigate("/Login");
+      return;
+    }
+    const sellerId = product?.shop?._id || product?.shopId;
+    if (!sellerId) {
+      toast.error("Seller information not available");
+      return;
+    }
+    try {
+      const { data } = await axios.post(
+        `${server}/message/create-conversation`,
+        { userId: user._id, sellerId },
+        { withCredentials: true }
+      );
+      navigate(`/inbox?conversationId=${data.conversation._id}`);
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Failed to start chat");
+    }
+  };
 
   useEffect(() => {
     if (!allProducts || allProducts.length === 0) {
@@ -570,7 +596,11 @@ const ProductDetails = () => {
                     </div>
                   </div>
                 </div>
-                <button className="flex items-center gap-1.5 bg-white hover:bg-pink-50 text-pink-500 text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm border border-pink-200 transition-all">
+                <button
+                  type="button"
+                  onClick={handleMessageSubmit}
+                  className="flex items-center gap-1.5 bg-white hover:bg-pink-50 text-pink-500 text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm border border-pink-200 transition-all cursor-pointer"
+                >
                   <AiOutlineMessage className="text-sm" />
                   Send Message
                 </button>
