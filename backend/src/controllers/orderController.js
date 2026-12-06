@@ -3,7 +3,7 @@ const catchAsyncErrors = require("../middlewares/catchAsyncError");
 const ErrorHandler = require("../utils/ErrorHandler");
 const Order = require("../model/orderModel");
 const Product = require("../model/products");
-const { isSeller } = require("../middlewares/auth");
+const { isSeller, isAuthenticated } = require("../middlewares/auth");
 
 const orderRouter = express.Router();
 
@@ -106,6 +106,21 @@ orderRouter.put(
       }
     }
 
+    if (req.body.status === "Refund Success") {
+      for (const item of order.cart) {
+        const productId = item._id || item.id;
+        const qty = Number(item.qty ?? item.quantity ?? 1);
+        if (productId) {
+          const product = await Product.findById(productId);
+          if (product) {
+            product.stock = (product.stock || 0) + qty;
+            product.sold_out = Math.max(0, (product.sold_out || 0) - qty);
+            await product.save({ validateBeforeSave: false });
+          }
+        }
+      }
+    }
+
     order.status = req.body.status;
     if (req.body.status === "Delivered") {
       order.deliveredAt = Date.now();
@@ -117,6 +132,48 @@ orderRouter.put(
     res.status(200).json({
       success: true,
       order,
+    });
+  })
+);
+
+// Request a refund for a delivered order (user)
+orderRouter.put(
+  "/order-refund/:id",
+  isAuthenticated,
+  catchAsyncErrors(async (req, res, next) => {
+    const order = await Order.findById(req.params.id);
+    if (!order) {
+      return next(new ErrorHandler("Order not found with this id", 404));
+    }
+
+    if (order.user?._id?.toString() !== req.user?._id?.toString()) {
+      return next(
+        new ErrorHandler("You are not authorized to refund this order", 403)
+      );
+    }
+
+    if (
+      order.status === "Processing refund" ||
+      order.status === "Refund Success"
+    ) {
+      return next(
+        new ErrorHandler(`Order is already ${order.status}`, 400)
+      );
+    }
+
+    if (order.status !== "Delivered") {
+      return next(
+        new ErrorHandler("Only delivered orders can be refunded", 400)
+      );
+    }
+
+    order.status = req.body.status || "Processing refund";
+    await order.save({ validateBeforeSave: false });
+
+    res.status(200).json({
+      success: true,
+      order,
+      message: "Order refund request submitted successfully!",
     });
   })
 );

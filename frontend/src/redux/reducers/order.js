@@ -33,4 +33,19 @@ export const orderReducer = createReducer(initialState, (builder) => {
     .addCase("GetUserOrderReset", (state) => {
       state.success = false;
     })
+
+    //get all orders of shop 
+    .addCase("getAllShopOrders", (state) => {
+      state.isLoading = true;
+    })
+    .addCase("getAllShopOrdersSuccess", (state, action) => {
+      state.isLoading = false;
+      // state.success = true;
+      state.orders = action.payload
+    })
+
+    .addCase("getAllShopOrdersFail", (state, action) => {
+      state.isLoading = false;
+      state.error = action.payload
+    })
 })

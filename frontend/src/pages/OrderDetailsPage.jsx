@@ -1,12 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
+import { toast } from "react-hot-toast";
 import { BsFillBagFill } from "react-icons/bs";
-import { AiOutlineArrowLeft, AiOutlinePrinter } from "react-icons/ai";
+import {
+  AiOutlineArrowLeft,
+  AiOutlinePrinter,
+  AiFillStar,
+} from "react-icons/ai";
 import Header from "../components/Layout/Header";
 import Footer from "../components/Layout/Footer";
 import { server } from "../server";
+import { getAllProducts } from "../redux/actions/product";
+import { getAllEvents } from "../redux/actions/event";
 
 const getItemImage = (item) =>
   item?.images?.[0]?.url ||
@@ -29,9 +36,81 @@ const getItemQty = (item) => Number(item?.qty ?? item?.quantity ?? 1);
 
 const OrderDetailsPage = () => {
   const { id } = useParams();
+  const dispatch = useDispatch();
   const { user } = useSelector((state) => state.user);
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [reviewingItemId, setReviewingItemId] = useState(null);
+  const [comment, setComment] = useState("");
+  const [submittingReview, setSubmittingReview] = useState(false);
+  const [requestingRefund, setRequestingRefund] = useState(false);
+
+  const handleRefundRequest = async () => {
+    if (!order?._id) return;
+    try {
+      setRequestingRefund(true);
+      const { data } = await axios.put(
+        `${server}/order/order-refund/${order._id}`,
+        { status: "Processing refund" },
+        { withCredentials: true }
+      );
+      toast.success(data.message || "Refund request submitted!");
+      setOrder((prev) =>
+        prev ? { ...prev, status: data.order?.status || "Processing refund" } : prev
+      );
+    } catch (error) {
+      toast.error(
+        error?.response?.data?.message || "Failed to request refund"
+      );
+    } finally {
+      setRequestingRefund(false);
+    }
+  };
+
+  const handleReviewSubmit = async (e, item) => {
+    e.preventDefault();
+    const productId = item._id || item.id;
+    if (!comment.trim()) {
+      toast.error("Please write a review before submitting.");
+      return;
+    }
+
+    try {
+      setSubmittingReview(true);
+      await axios.put(
+        `${server}/product/create-new-review`,
+        {
+          user,
+          comment: comment.trim(),
+          productId,
+          productName: item.name,
+          orderId: order._id,
+        },
+        { withCredentials: true }
+      );
+      toast.success("Review submitted successfully!");
+      setOrder((prev) =>
+        prev
+          ? {
+              ...prev,
+              cart: prev.cart.map((c) =>
+                (c._id || c.id) === productId ? { ...c, isReviewed: true } : c
+              ),
+            }
+          : prev
+      );
+      setReviewingItemId(null);
+      setComment("");
+      dispatch(getAllProducts());
+      dispatch(getAllEvents());
+    } catch (error) {
+      toast.error(
+        error?.response?.data?.message || "Failed to submit review"
+      );
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
 
   useEffect(() => {
     const fetchOrder = async () => {
@@ -82,14 +161,26 @@ const OrderDetailsPage = () => {
             </Link>
 
             {order && (
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition shadow-sm cursor-pointer"
-              >
-                <AiOutlinePrinter size={16} />
-                Print Receipt
-              </button>
+              <div className="flex items-center gap-3">
+                {order.status === "Delivered" && (
+                  <button
+                    type="button"
+                    disabled={requestingRefund}
+                    onClick={handleRefundRequest}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 text-white font-semibold text-sm hover:bg-amber-600 transition shadow-sm disabled:opacity-50 cursor-pointer"
+                  >
+                    {requestingRefund ? "Requesting..." : "Request Refund"}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition shadow-sm cursor-pointer"
+                >
+                  <AiOutlinePrinter size={16} />
+                  Print Receipt
+                </button>
+              </div>
             )}
           </div>
 
@@ -219,53 +310,119 @@ const OrderDetailsPage = () => {
                   {order.cart?.map((item, idx) => {
                     const qty = getItemQty(item);
                     const price = getItemPrice(item);
+                    const itemId = item._id || item.id;
                     const productSlug = encodeURIComponent(
                       (item?.name || "Product").replace(/\s+/g, "-")
                     );
+                    const isDelivered = order.status === "Delivered";
+                    const isReviewOpen = reviewingItemId === itemId;
 
                     return (
-                      <div
-                        key={item._id || item.id || idx}
-                        className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                      >
-                        <div className="flex items-center gap-4">
-                          <Link to={`/product/${productSlug}`}>
-                            <img
-                              src={getItemImage(item)}
-                              alt={item.name || "Product"}
-                              className="w-20 h-20 rounded-xl object-cover border border-pink-100 bg-gray-50 shrink-0"
-                            />
-                          </Link>
-                          <div>
-                            <Link
-                              to={`/product/${productSlug}`}
-                              className="font-semibold text-gray-900 hover:text-pink-600 transition"
-                            >
-                              {item.name || "Product"}
+                      <div key={itemId || idx} className="py-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                          <div className="flex items-center gap-4">
+                            <Link to={`/product/${productSlug}`}>
+                              <img
+                                src={getItemImage(item)}
+                                alt={item.name || "Product"}
+                                className="w-20 h-20 rounded-xl object-cover border border-pink-100 bg-gray-50 shrink-0"
+                              />
                             </Link>
-                            {item.shop?.name && (
-                              <p className="text-xs text-gray-500 mt-0.5">
-                                Shop: {item.shop.name}
+                            <div>
+                              <Link
+                                to={`/product/${productSlug}`}
+                                className="font-semibold text-gray-900 hover:text-pink-600 transition"
+                              >
+                                {item.name || "Product"}
+                              </Link>
+                              {item.shop?.name && (
+                                <p className="text-xs text-gray-500 mt-0.5">
+                                  Shop: {item.shop.name}
+                                </p>
+                              )}
+                              <p className="text-sm text-gray-600 mt-1">
+                                Qty: <span className="font-semibold">{qty}</span>{" "}
+                                × US$ {price.toFixed(2)}
                               </p>
-                            )}
-                            <p className="text-sm text-gray-600 mt-1">
-                              Qty: <span className="font-semibold">{qty}</span>{" "}
-                              × US$ {price.toFixed(2)}
-                            </p>
+                            </div>
+                          </div>
+
+                          <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2">
+                            <span className="font-bold text-gray-900">
+                              US$ {(price * qty).toFixed(2)}
+                            </span>
+                            <div className="flex items-center gap-3 print:hidden">
+                              <Link
+                                to={`/product/${productSlug}`}
+                                className="text-xs font-semibold text-pink-600 hover:underline"
+                              >
+                                View Product →
+                              </Link>
+
+                              {isDelivered && (
+                                item.isReviewed ? (
+                                  <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 text-blue-700 text-xs sm:text-sm font-bold border border-blue-200">
+                                    <AiFillStar className="text-amber-400" size={16} />
+                                    Reviewed ✓
+                                  </span>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setReviewingItemId(
+                                        isReviewOpen ? null : itemId
+                                      );
+                                      setComment("");
+                                    }}
+                                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-blue-600 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg hover:scale-[1.02] transition cursor-pointer"
+                                  >
+                                    <AiFillStar className="text-amber-300" size={16} />
+                                    {isReviewOpen ? "Close Review" : "Write a Review"}
+                                  </button>
+                                )
+                              )}
+                            </div>
                           </div>
                         </div>
 
-                        <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1">
-                          <span className="text-base font-bold text-gray-900">
-                            US$ {(price * qty).toFixed(2)}
-                          </span>
-                          <Link
-                            to={`/product/${productSlug}`}
-                            className="text-xs font-semibold text-pink-600 hover:underline print:hidden"
+                        {isDelivered && isReviewOpen && (
+                          <form
+                            onSubmit={(e) => handleReviewSubmit(e, item)}
+                            className="mt-4 p-4 rounded-2xl bg-pink-50/50 border border-pink-100 space-y-3 print:hidden"
                           >
-                            View Product →
-                          </Link>
-                        </div>
+                            <label className="block text-xs font-semibold text-gray-700">
+                              Write your review for {item.name}
+                            </label>
+                            <textarea
+                              rows={3}
+                              value={comment}
+                              onChange={(e) => setComment(e.target.value)}
+                              placeholder="Share your experience with this product..."
+                              className="w-full rounded-xl border border-pink-200 bg-white p-3 text-sm text-gray-800 outline-none focus:border-pink-400"
+                            />
+                            <div className="flex items-center justify-end gap-2">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setReviewingItemId(null);
+                                  setComment("");
+                                }}
+                                className="px-4 py-1.5 rounded-xl border border-gray-200 bg-white text-gray-600 text-xs font-semibold hover:bg-gray-50 transition cursor-pointer"
+                              >
+                                Cancel
+                              </button>
+                              <button
+                                type="submit"
+                                disabled={submittingReview}
+                                className="px-4 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition disabled:opacity-50 cursor-pointer"
+                              >
+                                {submittingReview
+                                  ? "Submitting..."
+                                  : "Submit Review"}
+                              </button>
+                            </div>
+                          </form>
+                        )}
                       </div>
                     );
                   })}

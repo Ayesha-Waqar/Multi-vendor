@@ -68,7 +68,10 @@ const ProductInfoTabs = ({ product, relatedCount }) => {
 
   const tabs = [
     { key: "details", label: "Product Details" },
-    { key: "reviews", label: "Product Reviews" },
+    {
+      key: "reviews",
+      label: `Product Reviews (${product.reviews?.length || 0})`,
+    },
     { key: "seller", label: "Seller Information" },
   ];
 
@@ -144,20 +147,36 @@ const ProductInfoTabs = ({ product, relatedCount }) => {
           <div>
             {product.reviews && product.reviews.length > 0 ? (
               <ul className="flex flex-col gap-3">
-                {product.reviews.map((review, idx) => (
-                  <li
-                    key={idx}
-                    className="bg-pink-50/60 rounded-xl p-3 flex flex-col gap-1"
-                  >
-                    <div className="flex items-center gap-2">
-                      <StarRating rating={4} />
-                      <span className="text-gray-700 text-xs font-semibold">
-                        {review.user || "Anonymous"}
-                      </span>
-                    </div>
-                    <p className="text-gray-600 text-xs">{review.comment}</p>
-                  </li>
-                ))}
+                {product.reviews.map((review, idx) => {
+                  const reviewerName =
+                    typeof review.user === "string"
+                      ? review.user
+                      : review.user?.name || "Anonymous";
+
+                  return (
+                    <li
+                      key={review._id || idx}
+                      className="bg-pink-50/60 rounded-xl p-3 flex flex-col gap-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <StarRating rating={review.rating || 5} />
+                          <span className="text-gray-700 text-xs font-semibold">
+                            {reviewerName}
+                          </span>
+                        </div>
+                        {review.createdAt && (
+                          <span className="text-[11px] text-gray-400">
+                            {new Date(review.createdAt).toLocaleDateString()}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-gray-700 text-xs sm:text-sm">
+                        {review.comment}
+                      </p>
+                    </li>
+                  );
+                })}
               </ul>
             ) : (
               <div className="text-center py-6">

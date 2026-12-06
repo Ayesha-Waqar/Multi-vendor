@@ -22,6 +22,7 @@ const Header = ({ activeHeading }) => {
   const { isAuthenticated, user } = useSelector((state) => state.user);
   const { cart } = useSelector((state) => state.cart || {});
   const { wishlist } = useSelector((state) => state.wishlist || {});
+  const {isSeller} = useSelector((state)=>state.seller || {})
 
   const [searchTerm, setSearchTerm] = useState("");
   const [searchData, setSearchData] = useState([]);
@@ -133,7 +134,8 @@ const Header = ({ activeHeading }) => {
               to="/dashboard"
               className="flex items-center gap-1.5 sm:gap-2 rounded-full bg-brand border-2 border-ink px-3 sm:px-4 py-2 text-ink font-semibold hover:bg-brand-dark transition text-sm sm:text-base whitespace-nowrap"
             >
-              <span className="font-medium">Become Seller</span>
+              {isSeller ? ( <span className="font-medium">Go to Dashboard</span>) : ( <span className="font-medium">Become Seller</span>) }
+             
               <IoIosArrowForward />
             </Link>
 

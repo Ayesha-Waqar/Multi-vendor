@@ -186,7 +186,7 @@ const ProfileContent = ({ active }) => {
 
       {/* REFUND ORDERS */}
       {active === 3 && (
-        <RefundOrders />
+        <RefundOrders user={user} />
       )}
 
       {/*Track Orders   */}
@@ -386,27 +386,30 @@ const AllOrders = ({ user }) => {
 }
 
 
-const RefundOrders = () => {
-  const Orders = [
-    {
-      id: "ORD-1001",
-      status: "Processing",
-      total: 120,
-      qty: 1,
-    },
-    {
-      id: "ORD-1002",
-      status: "Delivered",
-      total: 250,
-      qty: 2,
-    },
-    {
-      id: "ORD-1003",
-      status: "Shipped",
-      total: 80,
-      qty: 1,
-    },
-  ];
+const RefundOrders = ({ user }) => {
+  const [orders, setOrders] = useState([]);
+
+  useEffect(() => {
+    const fetchRefundOrders = async () => {
+      if (!user?._id) return;
+      try {
+        const { data } = await axios.get(
+          `${server}/order/get-all-orders/${user._id}`,
+          { withCredentials: true }
+        );
+        const refundList = (data.orders || []).filter(
+          (order) =>
+            order.status === "Processing refund" ||
+            order.status === "Refund Success"
+        );
+        setOrders(refundList);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+
+    fetchRefundOrders();
+  }, [user?._id]);
 
   const columns = [
     {
@@ -485,16 +488,20 @@ const RefundOrders = () => {
       ),
     },
   ];
-  const rows = []
-  //pushing orders data into rows 
-  Orders && Orders.forEach((order) => {
-    rows.push({
-      id: order.id,
-      status: order.status,
-      total: `$ ${order.total}`,
-      itemsQty: order.qty
-    })
-  })
+  const rows = [];
+  orders &&
+    orders.forEach((order) => {
+      rows.push({
+        id: order._id,
+        status: order.status,
+        total: `$ ${Number(order.totalPrice || 0).toFixed(2)}`,
+        itemsQty:
+          order.cart?.reduce(
+            (total, item) => total + Number(item.qty ?? item.quantity ?? 1),
+            0
+          ) || 0,
+      });
+    });
 
   return (
     <div className="w-full bg-white rounded-2xl border border-pink-100 shadow-lg p-6">
@@ -662,16 +669,20 @@ const TrackOrders = () => {
       ),
     },
   ];
-  const rows = []
-  //pushing orders data into rows 
-  Orders && Orders.forEach((order) => {
-    rows.push({
-      id: order.id,
-      status: order.status,
-      total: `$ ${order.total}`,
-      itemsQty: order.qty
-    })
-  })
+  const rows = [];
+  orders &&
+    orders.forEach((order) => {
+      rows.push({
+        id: order._id,
+        status: order.status,
+        total: `$ ${Number(order.totalPrice || 0).toFixed(2)}`,
+        itemsQty:
+          order.cart?.reduce(
+            (total, item) => total + Number(item.qty ?? item.quantity ?? 1),
+            0
+          ) || 0,
+      });
+    });
   return (
     <div className="w-full bg-white rounded-2xl border border-pink-100 shadow-lg p-6">
 

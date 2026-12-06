@@ -5,6 +5,8 @@ import AllShopProducts from "../pages/Shop/AllShopProducts.jsx"
 import CreateShopEvent from "../pages/Shop/CreateShopEvent.jsx"
 import AllShopEvents from "../pages/Shop/AllShopEvents.jsx"
 import CreateShopCoupens from "../pages/Shop/CreateShopCoupens.jsx"
+import AllShopOrders from "../pages/Shop/AllShopOrders.jsx"
+import ShopRefunds from "../pages/Shop/ShopRefunds.jsx"
 export  {
     ShopHomePage,
     ShopDashboardPage,
@@ -12,5 +14,7 @@ export  {
     AllShopProducts,
     CreateShopEvent,
     AllShopEvents,
-    CreateShopCoupens
+    CreateShopCoupens,
+    AllShopOrders,
+    ShopRefunds
 }

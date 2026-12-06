@@ -24,3 +24,28 @@ export const getUserOrders = (id) => async (dispatch) => {
         })
     }
 }
+
+
+// get all orders of a shop 
+export const getShopOrders = (id) => async (dispatch) => {
+    try {
+        dispatch({ type: "getAllShopOrders" })
+
+        const { data } = await axios.get(
+            `${server}/order/get-seller-all-orders/${id}`,
+            { withCredentials: true }
+        )
+
+        dispatch({
+            type: "getAllShopOrdersSuccess",
+            success : true , 
+            payload: data.orders,
+        })
+    }
+    catch (err) {
+        dispatch({
+            type: "getAllShopOrdersFail",
+            payload: err.response?.data?.message || err.message,
+        })
+    }
+}
