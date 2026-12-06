@@ -1,23 +1,22 @@
+// Create token and save in cookies
+const sendToken = (user, statuscode, res) => {
+  const token = user.getJwtToken();
+  const isProd =
+    process.env.NODE_ENV === "production" ||
+    Boolean(process.env.VERCEL || process.env.RAILWAY_ENVIRONMENT);
 
-// create token and saving in cookies 
-
-const sendToken = (user,statuscode,res)=>{
-    const token = user.getJwtToken();
-
-    //options for cookies
-    const options = {
+  const options = {
     expires: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
     httpOnly: true,
-    sameSite: "lax",
-    secure: false,
-    };
+    sameSite: isProd ? "none" : "lax",
+    secure: isProd,
+  };
 
-    res.status(statuscode).cookie("token", token,options).json({
-        success:true,
-        user,
-        token,
-
-    });
+  res.status(statuscode).cookie("token", token, options).json({
+    success: true,
+    user,
+    token,
+  });
 };
 
-module.exports = sendToken
+module.exports = sendToken;

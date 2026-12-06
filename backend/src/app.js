@@ -26,6 +26,7 @@ const messageRouter = require("./controllers/messageController");
 
 
 const app= express()
+app.set("trust proxy", 1)
 app.use(express.json(
     {limit:"50mb"}
 ))
