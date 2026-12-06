@@ -2,8 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { io } from "socket.io-client";
 import { AiOutlineSend } from "react-icons/ai";
 import { server } from "../../server";
+
+const SOCKET_ENDPOINT = server.replace(/\/api\/v2\/?$/, "");
 
 const DEFAULT_AVATAR =
   "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg";
@@ -17,7 +20,52 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState("");
   const [sending, setSending] = useState(false);
+  const [onlineUsers, setOnlineUsers] = useState([]);
+
+  const socketRef = useRef(null);
+  const activeChatIdRef = useRef(null);
   const bottomRef = useRef(null);
+
+  useEffect(() => {
+    activeChatIdRef.current = activeChat?._id || null;
+  }, [activeChat?._id]);
+
+  // Connect Socket.IO
+  useEffect(() => {
+    if (!currentUserId) return;
+
+    const socket = io(SOCKET_ENDPOINT, {
+      withCredentials: true,
+    });
+    socketRef.current = socket;
+
+    socket.emit("addUser", currentUserId);
+
+    socket.on("getUsers", (users) => {
+      setOnlineUsers(users || []);
+    });
+
+    socket.on("getMessage", (incoming) => {
+      if (incoming.conversationId === activeChatIdRef.current) {
+        setMessages((prev) => {
+          if (prev.some((m) => m._id === incoming._id)) return prev;
+          return [...prev, incoming];
+        });
+      }
+      setConversations((prev) =>
+        prev.map((c) =>
+          c._id === incoming.conversationId
+            ? { ...c, lastMessage: incoming.text }
+            : c
+        )
+      );
+    });
+
+    return () => {
+      socket.disconnect();
+      socketRef.current = null;
+    };
+  }, [currentUserId]);
 
   // Load conversations list
   useEffect(() => {
@@ -51,7 +99,7 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
     fetchConversations();
   }, [currentUserId, role, initialConvId]);
 
-  // Load & poll messages for active conversation
+  // Load initial messages when active conversation changes
   useEffect(() => {
     if (!activeChat?._id) return;
 
@@ -67,14 +115,17 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
     };
 
     fetchMessages();
-    const timer = setInterval(fetchMessages, 3000);
-    return () => clearInterval(timer);
   }, [activeChat?._id]);
 
   // Scroll to latest message
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages.length]);
+
+  const isPartnerOnline = (conv) => {
+    const partnerId = conv?.members?.find((m) => m !== currentUserId);
+    return onlineUsers.some((u) => u.userId === partnerId);
+  };
 
   const handleSend = async (e) => {
     e.preventDefault();
@@ -88,14 +139,24 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
         text: newMessage.trim(),
       });
 
-      setMessages((prev) => [...prev, data.message]);
+      const savedMsg = data.message;
+      setMessages((prev) => [...prev, savedMsg]);
       setConversations((prev) =>
         prev.map((c) =>
-          c._id === activeChat._id
-            ? { ...c, lastMessage: data.message.text }
-            : c
+          c._id === activeChat._id ? { ...c, lastMessage: savedMsg.text } : c
         )
       );
+
+      const receiverId = activeChat.members.find((m) => m !== currentUserId);
+      socketRef.current?.emit("sendMessage", {
+        _id: savedMsg._id,
+        senderId: currentUserId,
+        receiverId,
+        text: savedMsg.text,
+        conversationId: activeChat._id,
+        createdAt: savedMsg.createdAt,
+      });
+
       setNewMessage("");
     } catch (err) {
       toast.error(err.response?.data?.message || "Failed to send message");
@@ -122,6 +183,7 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
           <div className="divide-y divide-gray-100">
             {conversations.map((conv) => {
               const isSelected = activeChat?._id === conv._id;
+              const online = isPartnerOnline(conv);
               return (
                 <button
                   key={conv._id}
@@ -131,11 +193,16 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
                     isSelected ? "bg-blue-50" : "hover:bg-pink-50/40"
                   }`}
                 >
-                  <img
-                    src={conv.partner?.avatar?.url || DEFAULT_AVATAR}
-                    alt={conv.partner?.name || "Chat"}
-                    className="w-10 h-10 rounded-full object-cover border border-pink-100 shrink-0"
-                  />
+                  <div className="relative shrink-0">
+                    <img
+                      src={conv.partner?.avatar?.url || DEFAULT_AVATAR}
+                      alt={conv.partner?.name || "Chat"}
+                      className="w-10 h-10 rounded-full object-cover border border-pink-100"
+                    />
+                    {online && (
+                      <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-green-500 border-2 border-white" />
+                    )}
+                  </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-gray-900 truncate">
                       {conv.partner?.name || "Chat"}
@@ -166,9 +233,18 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
                 alt={activeChat.partner?.name}
                 className="w-9 h-9 rounded-full object-cover border border-white shadow-sm"
               />
-              <h3 className="font-bold text-gray-900 text-sm sm:text-base">
-                {activeChat.partner?.name || "Chat"}
-              </h3>
+              <div>
+                <h3 className="font-bold text-gray-900 text-sm sm:text-base">
+                  {activeChat.partner?.name || "Chat"}
+                </h3>
+                <p className="text-[11px] text-gray-500">
+                  {isPartnerOnline(activeChat) ? (
+                    <span className="text-green-600 font-semibold">Online</span>
+                  ) : (
+                    "Offline"
+                  )}
+                </p>
+              </div>
             </div>
 
             {/* Messages List */}
