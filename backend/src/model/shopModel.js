@@ -27,6 +27,9 @@ const shopSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  description: {
+    type: String,
+  },
   role: {
     type: String,
     default: "seller",
@@ -54,9 +57,9 @@ const shopSchema = new mongoose.Schema({
 });
 
 // Hash password ONLY if modified
-shopSchema.pre("save", async function (next) {
+shopSchema.pre("save", async function () {
   if (!this.isModified("password")) {
-    return next();
+    return;
   }
   this.password = await bcrypt.hash(this.password, 10);
 });

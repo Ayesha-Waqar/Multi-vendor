@@ -84,8 +84,8 @@ const ShopInfo = ({ shopData }) => {
       {isOwner && (
         <div className="px-6 py-5 flex flex-col sm:flex-row gap-3 bg-black/[0.02]">
           <button
-            onClick={() => navigate("/settings")}
-            className="flex-1 rounded-lg bg-pink-200 hover:bg-pink-300 text-black text-sm font-medium py-2.5 transition-colors duration-150"
+            onClick={() => navigate("/dashboard-settings")}
+            className="flex-1 rounded-lg bg-pink-200 hover:bg-pink-300 text-black text-sm font-medium py-2.5 transition-colors duration-150 cursor-pointer"
           >
             Edit Shop
           </button>

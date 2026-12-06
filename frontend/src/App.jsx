@@ -34,7 +34,7 @@ import ScrollToTop from './components/ScrollToTop'
 import Events from './components/Events/Events'
 import { useSelector } from 'react-redux'
 import ProtectedRoute from './protectedRoutes/ProtectedRoute'
-import { ShopHomePage, ShopDashboardPage , ShopCreateProduct , AllShopProducts  , CreateShopEvent , AllShopEvents , CreateShopCoupens, AllShopOrders , ShopRefunds} from "./routes/ShopRoutes.js"
+import { ShopHomePage, ShopDashboardPage , ShopCreateProduct , AllShopProducts  , CreateShopEvent , AllShopEvents , CreateShopCoupens, AllShopOrders , ShopRefunds, ShopSettingsPage} from "./routes/ShopRoutes.js"
 import SellerProtectedRoute from './protectedRoutes/SellerProtectedRoute.jsx';
 
 
@@ -208,6 +208,14 @@ const App = () => {
           element={
             <SellerProtectedRoute>
               <ShopRefunds />
+            </SellerProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard-settings"
+          element={
+            <SellerProtectedRoute>
+              <ShopSettingsPage />
             </SellerProtectedRoute>
           }
         />

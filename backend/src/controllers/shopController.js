@@ -259,6 +259,51 @@ shopRouter.get("/get-shop-info/:id", catchAsyncErrors(async (req, res, next) => 
     }
 }))
 
+// =================UPDATE SHOP INFORMATION============
+shopRouter.put(
+  "/update-shop-info",
+  isSeller,
+  catchAsyncErrors(async (req, res, next) => {
+    try {
+      const { name, description, address, phoneNumber, zipCode, avatar } =
+        req.body;
 
+      const shop = await Shop.findById(req.seller._id);
+      if (!shop) {
+        return next(new ErrorHandler("Shop not found", 404));
+      }
+
+      if (name !== undefined) shop.name = name;
+      if (description !== undefined) shop.description = description;
+      if (address !== undefined) shop.address = address;
+      if (phoneNumber !== undefined) shop.phoneNumber = Number(phoneNumber);
+      if (zipCode !== undefined) shop.zipCode = Number(zipCode);
+
+      if (avatar && typeof avatar === "string" && avatar.startsWith("data:")) {
+        const { cloudinary } = require("../config/cloudinary");
+        if (shop.avatar?.public_id) {
+          await cloudinary.uploader.destroy(shop.avatar.public_id);
+        }
+        const uploadResult = await cloudinary.uploader.upload(avatar, {
+          folder: "avatars",
+        });
+        shop.avatar = {
+          public_id: uploadResult.public_id,
+          url: uploadResult.secure_url,
+        };
+      }
+
+      await shop.save({ validateBeforeSave: false });
+
+      res.status(200).json({
+        success: true,
+        seller: shop,
+        message: "Shop updated successfully!",
+      });
+    } catch (error) {
+      return next(new ErrorHandler(error.message, 500));
+    }
+  })
+);
 
 module.exports = shopRouter;
