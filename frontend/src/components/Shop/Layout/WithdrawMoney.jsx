@@ -33,8 +33,8 @@ const WithdrawMoney = () => {
 
   return (
     <div className="w-full min-h-[75vh] flex items-center justify-center">
-      <div className="w-full max-w-lg bg-white rounded-2xl border border-pink-100 shadow-lg p-8 text-center">
-        <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-pink-100 to-blue-100 text-blue-700 flex items-center justify-center">
+      <div className="w-full max-w-lg bg-white rounded-2xl border border-blue-100 shadow-lg p-8 text-center">
+        <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-sky-50 text-blue-700 flex items-center justify-center">
           <AiOutlineMoneyCollect size={32} />
         </div>
 
@@ -45,7 +45,7 @@ const WithdrawMoney = () => {
           Calculated from delivered orders (with 10% service charge)
         </p>
 
-        <div className="my-6 py-5 px-6 rounded-2xl bg-gradient-to-r from-pink-50 via-blue-50 to-white border border-pink-100">
+        <div className="my-6 py-5 px-6 rounded-2xl bg-sky-50 border border-blue-100">
           {isLoading ? (
             <p className="text-lg font-semibold text-gray-400">Loading...</p>
           ) : (
@@ -57,7 +57,7 @@ const WithdrawMoney = () => {
 
         <Link
           to="/dashboard"
-          className="inline-block px-6 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-blue-600 text-white text-sm font-semibold shadow-sm hover:shadow-md transition"
+          className="inline-block px-6 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold shadow-sm hover:shadow-md transition"
         >
           Back to Dashboard
         </Link>

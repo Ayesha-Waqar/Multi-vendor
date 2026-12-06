@@ -75,12 +75,12 @@ const ProfileInfo = ({ user }) => {
               "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?semt=ais_hybrid&w=740&q=80"
             }
             alt="Profile"
-            className="w-28 h-28 rounded-full object-cover border-4 border-pink-200"
+            className="w-28 h-28 rounded-full object-cover border-4 border-blue-200"
           />
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="absolute bottom-0 right-0 bg-pink-500 hover:bg-pink-600 text-white p-2.5 rounded-full transition shadow-md cursor-pointer"
+            className="absolute bottom-0 right-0 bg-blue-600 hover:bg-blue-600 text-white p-2.5 rounded-full transition shadow-md cursor-pointer"
             title="Change profile photo"
           >
             <AiOutlineCamera size={18} />
@@ -103,7 +103,7 @@ const ProfileInfo = ({ user }) => {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
+              className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-300"
             />
           </div>
 
@@ -113,7 +113,7 @@ const ProfileInfo = ({ user }) => {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
+              className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-300"
             />
           </div>
 
@@ -123,7 +123,7 @@ const ProfileInfo = ({ user }) => {
               type="text"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
+              className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-300"
             />
           </div>
 
@@ -136,7 +136,7 @@ const ProfileInfo = ({ user }) => {
               value={password}
               placeholder="Enter new password to change"
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-300"
+              className="w-full mt-2 border rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-300"
             />
           </div> */}
         </div>
@@ -144,7 +144,7 @@ const ProfileInfo = ({ user }) => {
         <button
           type="submit"
           disabled={loading}
-          className={`mt-8 bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-lg transition font-medium ${loading ? "opacity-70 cursor-not-allowed" : ""
+          className={`mt-8 bg-blue-600 hover:bg-blue-600 text-white px-8 py-3 rounded-lg transition font-medium ${loading ? "opacity-70 cursor-not-allowed" : ""
             }`}
         >
           {loading ? "Saving Changes..." : "Save Changes"}
@@ -232,7 +232,7 @@ const AllOrders = ({ user }) => {
       minWidth: 160,
       flex: 0.8,
       renderCell: (params) => (
-        <span className="font-mono text-xs font-semibold text-pink-600">
+        <span className="font-mono text-xs font-semibold text-blue-600">
           #{params.value?.slice(-8).toUpperCase()}
         </span>
       ),
@@ -251,7 +251,7 @@ const AllOrders = ({ user }) => {
             <span
               className={`px-3 py-1 rounded-full text-xs font-semibold border transition-all ${isDelivered
                 ? "bg-blue-100 text-blue-700 border-blue-200"
-                : "bg-pink-100 text-pink-700 border-pink-200"
+                : "bg-blue-100 text-blue-700 border-blue-200"
                 }`}
             >
               {params.row.status}
@@ -295,7 +295,7 @@ const AllOrders = ({ user }) => {
           to={`/user/order/${params.id}`}
           className="flex items-center h-full"
         >
-          <div className="w-9 h-9 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center transition-all duration-300 hover:bg-blue-600 hover:text-white shadow-sm">
+          <div className="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center transition-all duration-300 hover:bg-blue-600 hover:text-white shadow-sm">
             <AiOutlineArrowRight size={18} />
           </div>
         </Link>
@@ -318,7 +318,7 @@ const AllOrders = ({ user }) => {
   })
 
   return (
-    <div className="w-full bg-white rounded-2xl border border-pink-100 shadow-lg p-6">
+    <div className="w-full bg-white rounded-2xl border border-blue-100 shadow-lg p-6">
 
       {/* Heading */}
       <div className="flex items-center justify-between mb-6">
@@ -331,13 +331,13 @@ const AllOrders = ({ user }) => {
           </p>
         </div>
 
-        <div className="bg-gradient-to-r from-pink-100 to-blue-100 text-blue-700 px-4 py-2 rounded-xl font-semibold">
+        <div className="bg-sky-50 text-blue-700 px-4 py-2 rounded-xl font-semibold">
           {rows.length} Orders
         </div>
       </div>
 
       {/* Table */}
-      <div className="rounded-xl overflow-hidden border border-pink-100">
+      <div className="rounded-xl overflow-hidden border border-blue-100">
         <DataGrid
           rows={rows}
           columns={columns}
@@ -355,7 +355,7 @@ const AllOrders = ({ user }) => {
             border: 0,
 
             "& .MuiDataGrid-columnHeaders": {
-              backgroundColor: "#FDF2F8",
+              backgroundColor: "#EFF6FF",
               color: "#111827",
               fontWeight: "bold",
               fontSize: "15px",
@@ -418,7 +418,7 @@ const RefundOrders = ({ user }) => {
       minWidth: 160,
       flex: 0.8,
       renderCell: (params) => (
-        <span className="font-mono text-xs font-semibold text-pink-600">
+        <span className="font-mono text-xs font-semibold text-blue-600">
           #{params.value?.slice(-8).toUpperCase()}
         </span>
       ),
@@ -437,7 +437,7 @@ const RefundOrders = ({ user }) => {
             <span
               className={`px-3 py-1 rounded-full text-xs font-semibold border transition-all ${isDelivered
                 ? "bg-blue-100 text-blue-700 border-blue-200"
-                : "bg-pink-100 text-pink-700 border-pink-200"
+                : "bg-blue-100 text-blue-700 border-blue-200"
                 }`}
             >
               {params.row.status}
@@ -481,7 +481,7 @@ const RefundOrders = ({ user }) => {
           to={`/user/order/${params.id}`}
           className="flex items-center h-full"
         >
-          <div className="w-9 h-9 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center transition-all duration-300 hover:bg-blue-600 hover:text-white shadow-sm">
+          <div className="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center transition-all duration-300 hover:bg-blue-600 hover:text-white shadow-sm">
             <AiOutlineArrowRight size={18} />
           </div>
         </Link>
@@ -504,7 +504,7 @@ const RefundOrders = ({ user }) => {
     });
 
   return (
-    <div className="w-full bg-white rounded-2xl border border-pink-100 shadow-lg p-6">
+    <div className="w-full bg-white rounded-2xl border border-blue-100 shadow-lg p-6">
 
       {/* Heading */}
       <div className="flex items-center justify-between mb-6">
@@ -517,13 +517,13 @@ const RefundOrders = ({ user }) => {
           </p>
         </div>
 
-        <div className="bg-gradient-to-r from-pink-100 to-blue-100 text-blue-700 px-4 py-2 rounded-xl font-semibold">
+        <div className="bg-sky-50 text-blue-700 px-4 py-2 rounded-xl font-semibold">
           {rows.length} Refunds
         </div>
       </div>
 
       {/* Table */}
-      <div className="rounded-xl overflow-hidden border border-pink-100">
+      <div className="rounded-xl overflow-hidden border border-blue-100">
         <DataGrid
           rows={rows}
           columns={columns}
@@ -541,7 +541,7 @@ const RefundOrders = ({ user }) => {
             border: 0,
 
             "& .MuiDataGrid-columnHeaders": {
-              backgroundColor: "#FDF2F8",
+              backgroundColor: "#EFF6FF",
               color: "#111827",
               fontWeight: "bold",
               fontSize: "15px",
@@ -600,7 +600,7 @@ const TrackOrders = ({ user }) => {
       minWidth: 160,
       flex: 0.8,
       renderCell: (params) => (
-        <span className="font-mono text-xs font-semibold text-pink-600">
+        <span className="font-mono text-xs font-semibold text-blue-600">
           #{params.value?.slice(-8).toUpperCase()}
         </span>
       ),
@@ -619,7 +619,7 @@ const TrackOrders = ({ user }) => {
             <span
               className={`px-3 py-1 rounded-full text-xs font-semibold border transition-all ${isDelivered
                 ? "bg-blue-100 text-blue-700 border-blue-200"
-                : "bg-pink-100 text-pink-700 border-pink-200"
+                : "bg-blue-100 text-blue-700 border-blue-200"
                 }`}
             >
               {params.row.status}
@@ -663,7 +663,7 @@ const TrackOrders = ({ user }) => {
           to={`/user/track/order/${params.id}`}
           className="flex items-center h-full"
         >
-          <div className="w-9 h-9 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center transition-all duration-300 hover:bg-blue-600 hover:text-white shadow-sm">
+          <div className="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center transition-all duration-300 hover:bg-blue-600 hover:text-white shadow-sm">
             <MdOutlineTrackChanges size={18} />
           </div>
         </Link>
@@ -685,7 +685,7 @@ const TrackOrders = ({ user }) => {
       });
     });
   return (
-    <div className="w-full bg-white rounded-2xl border border-pink-100 shadow-lg p-6">
+    <div className="w-full bg-white rounded-2xl border border-blue-100 shadow-lg p-6">
 
       {/* Heading */}
       <div className="flex items-center justify-between mb-6">
@@ -698,13 +698,13 @@ const TrackOrders = ({ user }) => {
           </p>
         </div>
 
-        <div className="bg-gradient-to-r from-pink-100 to-blue-100 text-blue-700 px-4 py-2 rounded-xl font-semibold">
+        <div className="bg-sky-50 text-blue-700 px-4 py-2 rounded-xl font-semibold">
           {rows.length} Orders
         </div>
       </div>
 
       {/* Table */}
-      <div className="rounded-xl overflow-hidden border border-pink-100">
+      <div className="rounded-xl overflow-hidden border border-blue-100">
         <DataGrid
           rows={rows}
           columns={columns}
@@ -722,7 +722,7 @@ const TrackOrders = ({ user }) => {
             border: 0,
 
             "& .MuiDataGrid-columnHeaders": {
-              backgroundColor: "#FDF2F8",
+              backgroundColor: "#EFF6FF",
               color: "#111827",
               fontWeight: "bold",
               fontSize: "15px",
@@ -829,7 +829,7 @@ const UpdatePassword = ({ user }) => {
   ];
 
   return (
-    <div className="w-full bg-white rounded-2xl shadow-md border border-pink-100 p-6">
+    <div className="w-full bg-white rounded-2xl shadow-md border border-blue-100 p-6">
 
       {/* Header */}
       <div className="mb-8">
@@ -863,7 +863,7 @@ const UpdatePassword = ({ user }) => {
                 placeholder={`Enter ${field.label.toLowerCase()}`}
                 required
                 minLength={field.key !== "old" ? 8 : undefined}
-                className="w-full border border-gray-300 rounded-lg py-3 pl-10 pr-12 outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-100 transition"
+                className="w-full border border-gray-300 rounded-lg py-3 pl-10 pr-12 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition"
               />
 
               <button
@@ -874,7 +874,7 @@ const UpdatePassword = ({ user }) => {
                     [field.key]: !prev[field.key],
                   }))
                 }
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-pink-500"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-blue-600"
               >
                 {showPassword[field.key] ? <FaEyeSlash /> : <FaEye />}
               </button>
@@ -887,7 +887,7 @@ const UpdatePassword = ({ user }) => {
         <button
           type="submit"
           disabled={loading}
-          className="bg-pink-500 hover:bg-pink-600 disabled:bg-pink-300 disabled:cursor-not-allowed text-white font-semibold px-8 py-3 rounded-lg transition duration-300 shadow-sm"
+          className="bg-blue-600 hover:bg-blue-600 disabled:bg-blue-300 disabled:cursor-not-allowed text-white font-semibold px-8 py-3 rounded-lg transition duration-300 shadow-sm"
         >
           {loading ? "Updating..." : "Update Password"}
         </button>
@@ -963,7 +963,7 @@ const Address = ({ user }) => {
       case "office":
         return "bg-blue-100 text-blue-700";
       default:
-        return "bg-pink-100 text-pink-700";
+        return "bg-blue-100 text-blue-700";
     }
   };
 
@@ -974,7 +974,7 @@ const Address = ({ user }) => {
   );
 
   return (
-    <div className="w-full bg-white rounded-2xl shadow-lg border border-pink-100 p-4 sm:p-6">
+    <div className="w-full bg-white rounded-2xl shadow-lg border border-blue-100 p-4 sm:p-6">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6 sm:mb-8">
         <div>
@@ -987,7 +987,7 @@ const Address = ({ user }) => {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex items-center justify-center gap-2 w-full sm:w-auto bg-pink-400 text-white px-5 py-2.5 rounded-xl font-medium shadow-md hover:bg-pink-500 active:scale-95 transition-all duration-300"
+          className="flex items-center justify-center gap-2 w-full sm:w-auto bg-blue-500 text-white px-5 py-2.5 rounded-xl font-medium shadow-md hover:bg-blue-600 active:scale-95 transition-all duration-300"
         >
           <AiOutlinePlus />
           Add New
@@ -1179,7 +1179,7 @@ const Address = ({ user }) => {
           user.addresses.map((addr) => (
             <div
               key={addr._id}
-              className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 rounded-2xl border border-pink-100 bg-gradient-to-r from-pink-50 via-white to-blue-50 p-4 sm:p-6 shadow-sm hover:shadow-lg transition-shadow duration-300"
+              className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 rounded-2xl border border-blue-100 bg-sky-50 p-4 sm:p-6 shadow-sm hover:shadow-lg transition-shadow duration-300"
             >
               {/* User Info & Type Badge */}
               <div className="min-w-0 sm:w-40 lg:w-48 shrink-0">
@@ -1230,7 +1230,7 @@ const Address = ({ user }) => {
             </div>
           ))
         ) : (
-          <div className="text-center py-12 rounded-2xl border border-dashed border-pink-200 bg-pink-50/50">
+          <div className="text-center py-12 rounded-2xl border border-dashed border-blue-200 bg-sky-50/50">
             <p className="text-gray-400 text-lg font-medium">No addresses saved yet</p>
             <p className="text-gray-400 text-sm mt-1">
               Click "Add New" to save your first address
@@ -1244,7 +1244,7 @@ const Address = ({ user }) => {
 
 const Logout = ({ handleLogout }) => {
   return (
-    <div className="w-full bg-white rounded-2xl shadow-md border border-pink-100 p-6">
+    <div className="w-full bg-white rounded-2xl shadow-md border border-blue-100 p-6">
       <h2 className="text-2xl font-bold text-black mb-2">
         Logout
       </h2>
@@ -1254,7 +1254,7 @@ const Logout = ({ handleLogout }) => {
       </p>
 
       <button
-        className="flex items-center justify-center gap-2 w-full md:w-56 bg-gradient-to-r from-pink-500 to-blue-500 text-white py-3 rounded-xl font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300"
+        className="flex items-center justify-center gap-2 w-full md:w-56 bg-blue-600 text-white py-3 rounded-xl font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300"
         onClick={handleLogout}
       >
         <FiLogOut size={20} />

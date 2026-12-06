@@ -134,13 +134,13 @@ const SingleWishlist = ({
   }, [item]);
 
   return (
-    <div className="relative flex gap-4 border border-pink-100 rounded-xl p-3 bg-white shadow-sm hover:shadow-md transition">
+    <div className="relative flex gap-4 border border-blue-100 rounded-xl p-3 bg-white shadow-sm hover:shadow-md transition">
       {/* Remove Button */}
       <button
         type="button"
         onClick={() => onRemove(item)}
         aria-label="Remove from wishlist"
-        className="absolute top-2 right-2 w-7 h-7 rounded-full bg-pink-50 hover:bg-red-500 hover:text-white transition flex items-center justify-center text-gray-400"
+        className="absolute top-2 right-2 w-7 h-7 rounded-full bg-sky-50 hover:bg-red-500 hover:text-white transition flex items-center justify-center text-gray-400"
       >
         <AiOutlineClose size={14} />
       </button>
@@ -201,7 +201,7 @@ const SingleWishlist = ({
             type="button"
             onClick={() => onUpdateQuantity(item, quantity - 1)}
             aria-label="Decrease quantity"
-            className="w-7 h-7 rounded border border-pink-200 hover:bg-pink-100 flex items-center justify-center text-gray-700 transition"
+            className="w-7 h-7 rounded border border-blue-200 hover:bg-blue-100 flex items-center justify-center text-gray-700 transition"
           >
             <AiOutlineMinus size={12} />
           </button>
@@ -235,7 +235,7 @@ const SingleWishlist = ({
         <button
           type="button"
           onClick={() => onAddToCart(item)}
-          className="mt-3 w-full bg-pink-300 hover:bg-blue-500 text-white py-2 rounded-lg transition flex items-center justify-center gap-2 text-xs font-semibold shadow-xs"
+          className="mt-3 w-full bg-blue-300 hover:bg-blue-500 text-white py-2 rounded-lg transition flex items-center justify-center gap-2 text-xs font-semibold shadow-xs"
         >
           <AiOutlineShoppingCart size={15} />
           Add to Cart
@@ -382,12 +382,12 @@ const Wishlist = ({ setOpenWishlist }) => {
       />
 
       {/* Drawer */}
-      <div className="fixed top-0 right-0 h-screen w-full sm:w-[420px] bg-gradient-to-b from-pink-50 via-white to-blue-50 shadow-2xl z-50 flex flex-col animate-[slideIn_.3s_ease]">
+      <div className="fixed top-0 right-0 h-screen w-full sm:w-[420px] bg-sky-50 shadow-2xl z-50 flex flex-col animate-[slideIn_.3s_ease]">
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-pink-200 bg-white">
+        <div className="flex items-center justify-between p-5 border-b border-blue-200 bg-white">
           <div className="flex items-center gap-2">
-            <AiOutlineHeart size={22} className="text-pink-500" />
-            <h2 className="text-lg font-bold text-pink-500">
+            <AiOutlineHeart size={22} className="text-blue-600" />
+            <h2 className="text-lg font-bold text-blue-600">
               Wishlist ({itemCount})
             </h2>
           </div>
@@ -396,7 +396,7 @@ const Wishlist = ({ setOpenWishlist }) => {
             type="button"
             onClick={() => setOpenWishlist(false)}
             aria-label="Close wishlist"
-            className="w-10 h-10 rounded-full hover:bg-pink-100 flex items-center justify-center transition text-gray-700"
+            className="w-10 h-10 rounded-full hover:bg-blue-100 flex items-center justify-center transition text-gray-700"
           >
             <AiOutlineClose size={20} />
           </button>
@@ -405,7 +405,7 @@ const Wishlist = ({ setOpenWishlist }) => {
         {wishlistItems.length === 0 ? (
           /* Empty Wishlist State */
           <div className="flex-1 flex flex-col items-center justify-center text-center px-6">
-            <div className="w-20 h-20 bg-pink-50 rounded-full flex items-center justify-center mb-4 text-pink-400">
+            <div className="w-20 h-20 bg-sky-50 rounded-full flex items-center justify-center mb-4 text-blue-500">
               <AiOutlineHeart size={40} />
             </div>
 
@@ -419,7 +419,7 @@ const Wishlist = ({ setOpenWishlist }) => {
             <button
               type="button"
               onClick={() => goTo("/products")}
-              className="mt-6 bg-pink-500 text-white px-7 py-3 rounded-lg font-medium hover:bg-pink-600 active:scale-95 transition shadow-sm"
+              className="mt-6 bg-blue-600 text-white px-7 py-3 rounded-lg font-medium hover:bg-blue-600 active:scale-95 transition shadow-sm"
             >
               Explore Products
             </button>
@@ -444,7 +444,7 @@ const Wishlist = ({ setOpenWishlist }) => {
             <div className="border-t border-blue-200 p-5 bg-white">
               <div className="flex justify-between items-center text-base font-bold mb-4 text-gray-900">
                 <span>Wishlist Total</span>
-                <span className="text-lg text-pink-500">
+                <span className="text-lg text-blue-600">
                   Rs. {total.toLocaleString()}
                 </span>
               </div>
@@ -452,7 +452,7 @@ const Wishlist = ({ setOpenWishlist }) => {
               <button
                 type="button"
                 onClick={() => goTo("/products")}
-                className="w-full bg-pink-400 hover:bg-pink-500 text-white py-3 rounded-lg font-semibold shadow-sm hover:shadow transition active:scale-[0.99]"
+                className="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg font-semibold shadow-sm hover:shadow transition active:scale-[0.99]"
               >
                 Continue Shopping
               </button>

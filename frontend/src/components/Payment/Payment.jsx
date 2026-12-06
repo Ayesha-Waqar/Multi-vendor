@@ -400,7 +400,7 @@ const Payment = ({ stripeConfigured = false }) => {
   };
 
   const inputClass =
-    "w-full h-10 px-3 rounded-md border border-gray-300 bg-white text-sm text-gray-800 outline-none focus:border-[#f63b60] focus:ring-2 focus:ring-pink-100 transition";
+    "w-full h-10 px-3 rounded-md border border-gray-300 bg-white text-sm text-gray-800 outline-none focus:border-[#f63b60] focus:ring-2 focus:ring-blue-100 transition";
   const labelClass = "block text-sm font-medium text-gray-700 pb-1.5";
 
   return (
@@ -409,7 +409,7 @@ const Payment = ({ stripeConfigured = false }) => {
 
       <div className="w-full flex flex-col items-center py-6 sm:py-8 px-4">
         {activeCart.length === 0 && (
-          <div className="w-full max-w-6xl mb-6 rounded-md border border-pink-200 bg-white p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+          <div className="w-full max-w-6xl mb-6 rounded-md border border-blue-200 bg-white p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
             <div>
               <h3 className="text-base font-semibold text-gray-900">
                 Your cart is currently empty

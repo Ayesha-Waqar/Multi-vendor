@@ -36,7 +36,7 @@ const StarRating = ({ rating = 4 }) => {
 };
 
 const ProductNotFound = () => (
-  <div className="min-h-[60vh] flex flex-col items-center justify-center bg-gradient-to-b from-pink-50 to-blue-50 px-4">
+  <div className="min-h-[60vh] flex flex-col items-center justify-center bg-sky-50 px-4">
     <div className="bg-white rounded-2xl shadow-md p-6 text-center max-w-xs w-full">
       <div className="text-4xl mb-3">🔍</div>
       <h1 className="text-lg font-bold text-gray-800 mb-1">
@@ -48,7 +48,7 @@ const ProductNotFound = () => (
       </p>
       <Link
         to="/"
-        className="inline-block px-4 py-2 rounded-full bg-pink-400 hover:bg-pink-500 text-white text-sm font-semibold shadow-sm transition-all"
+        className="inline-block px-4 py-2 rounded-full bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold shadow-sm transition-all"
       >
         Back to Home
       </Link>
@@ -106,7 +106,7 @@ const ProductInfoTabs = ({ product, relatedCount }) => {
           >
             {tab.label}
             {activeTab === tab.key && (
-              <span className="absolute left-0 right-0 -bottom-[1px] h-0.5 bg-pink-400 rounded-full" />
+              <span className="absolute left-0 right-0 -bottom-[1px] h-0.5 bg-blue-500 rounded-full" />
             )}
           </button>
         ))}
@@ -158,7 +158,7 @@ const ProductInfoTabs = ({ product, relatedCount }) => {
                   return (
                     <li
                       key={review._id || idx}
-                      className="bg-pink-50/60 rounded-xl p-3 flex flex-col gap-1.5"
+                      className="bg-sky-50/60 rounded-xl p-3 flex flex-col gap-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
@@ -409,13 +409,13 @@ const ProductDetails = () => {
   return (
     <>
       <Header />
-      <div className="bg-gradient-to-b from-pink-50 via-white to-blue-50 min-h-screen">
+      <div className="bg-sky-50 min-h-screen">
         <div className="max-w-6xl mx-auto px-3 sm:px-5 lg:px-6 py-4">
           {/* Breadcrumb */}
           <nav className="text-xs text-gray-500 mb-4">
             <ol className="flex flex-wrap items-center gap-1.5">
               <li>
-                <Link to="/" className="hover:text-pink-500 transition-colors">
+                <Link to="/" className="hover:text-blue-600 transition-colors">
                   Home
                 </Link>
               </li>
@@ -423,7 +423,7 @@ const ProductDetails = () => {
               <li>
                 <Link
                   to={`/products?category=${product.category}`}
-                  className="hover:text-pink-500 transition-colors"
+                  className="hover:text-blue-600 transition-colors"
                 >
                   {product.category}
                 </Link>
@@ -455,7 +455,7 @@ const ProductDetails = () => {
                       key={idx}
                       onClick={() => setSelectedImage(src)}
                       className={`flex-shrink-0 w-12 h-12 rounded-lg overflow-hidden border-2 transition-all ${mainImage === src
-                        ? "border-pink-400 shadow-sm"
+                        ? "border-blue-500 shadow-sm"
                         : "border-transparent hover:border-blue-200"
                         }`}
                     >
@@ -488,7 +488,7 @@ const ProductDetails = () => {
               </div>
 
               <div className="flex items-end gap-2 flex-wrap">
-                <span className="text-xl font-bold text-pink-500">
+                <span className="text-xl font-bold text-blue-600">
                   ${discPrice > 0 ? discPrice : origPrice}
                 </span>
                 {hasDiscount && (
@@ -527,7 +527,7 @@ const ProductDetails = () => {
                 <div className="flex items-center border border-gray-200 rounded-full overflow-hidden shadow-sm">
                   <button
                     onClick={handleDecrease}
-                    className="px-3 py-1 text-sm font-bold text-pink-500 hover:bg-pink-50 transition-colors"
+                    className="px-3 py-1 text-sm font-bold text-blue-600 hover:bg-sky-50 transition-colors"
                   >
                     -
                   </button>
@@ -536,7 +536,7 @@ const ProductDetails = () => {
                   </span>
                   <button
                     onClick={handleIncrease}
-                    className="px-3 py-1 text-sm font-bold text-pink-500 hover:bg-pink-50 transition-colors"
+                    className="px-3 py-1 text-sm font-bold text-blue-600 hover:bg-sky-50 transition-colors"
                   >
                     +
                   </button>
@@ -547,7 +547,7 @@ const ProductDetails = () => {
               <div className="flex flex-col sm:flex-row gap-2 mt-2">
                 <button
                   disabled={product.stock === 0}
-                  className="flex-1 flex items-center justify-center gap-1.5 bg-pink-400 hover:bg-pink-500 disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-sm font-semibold py-2 rounded-full shadow-sm transition-all"
+                  className="flex-1 flex items-center justify-center gap-1.5 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-sm font-semibold py-2 rounded-full shadow-sm transition-all"
                   onClick={() => { addToCartHandler(product._id) 
                     
                   }}
@@ -568,18 +568,18 @@ const ProductDetails = () => {
                   type="button"
                   onClick={handleToggleWishlist}
                   aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
-                  className="flex items-center justify-center w-9 h-9 rounded-full border border-pink-200 hover:bg-pink-50 transition-all shadow-sm self-center sm:self-auto"
+                  className="flex items-center justify-center w-9 h-9 rounded-full border border-blue-200 hover:bg-sky-50 transition-all shadow-sm self-center sm:self-auto"
                 >
                   {isWishlisted ? (
-                    <AiFillHeart className="text-lg text-pink-500" />
+                    <AiFillHeart className="text-lg text-blue-600" />
                   ) : (
-                    <AiOutlineHeart className="text-lg text-pink-400" />
+                    <AiOutlineHeart className="text-lg text-blue-500" />
                   )}
                 </button>
               </div>
 
               {/* Shop Card */}
-              <div className="mt-3 bg-gradient-to-r from-pink-50 to-blue-50 rounded-xl p-3 flex items-center justify-between gap-3 flex-wrap">
+              <div className="mt-3 bg-sky-50 rounded-xl p-3 flex items-center justify-between gap-3 flex-wrap">
                 <div className="flex items-center gap-2">
                   <img
                     src={getSellerAvatarSrc(product.shop)}
@@ -599,7 +599,7 @@ const ProductDetails = () => {
                 <button
                   type="button"
                   onClick={handleMessageSubmit}
-                  className="flex items-center gap-1.5 bg-white hover:bg-pink-50 text-pink-500 text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm border border-pink-200 transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 bg-white hover:bg-sky-50 text-blue-600 text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm border border-blue-200 transition-all cursor-pointer"
                 >
                   <AiOutlineMessage className="text-sm" />
                   Send Message

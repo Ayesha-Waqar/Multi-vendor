@@ -166,10 +166,10 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-pink-100 shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-3 h-[75vh]">
+    <div className="bg-white rounded-2xl border border-blue-100 shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-3 min-h-[75vh] md:h-[75vh]">
       {/* Conversations Sidebar */}
-      <div className="border-b md:border-b-0 md:border-r border-pink-100 overflow-y-auto">
-        <div className="p-4 border-b border-pink-100 bg-pink-50/40">
+      <div className="border-b md:border-b-0 md:border-r border-blue-100 max-h-60 md:max-h-none overflow-y-auto">
+        <div className="p-4 border-b border-blue-100 bg-sky-50/40">
           <h2 className="text-lg font-bold text-gray-900">
             {role === "seller" ? "Customer Messages" : "My Messages"}
           </h2>
@@ -190,14 +190,14 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
                   type="button"
                   onClick={() => setActiveChat(conv)}
                   className={`w-full text-left p-4 flex items-center gap-3 transition cursor-pointer ${
-                    isSelected ? "bg-blue-50" : "hover:bg-pink-50/40"
+                    isSelected ? "bg-blue-50" : "hover:bg-sky-50/40"
                   }`}
                 >
                   <div className="relative shrink-0">
                     <img
                       src={conv.partner?.avatar?.url || DEFAULT_AVATAR}
                       alt={conv.partner?.name || "Chat"}
-                      className="w-10 h-10 rounded-full object-cover border border-pink-100"
+                      className="w-10 h-10 rounded-full object-cover border border-blue-100"
                     />
                     {online && (
                       <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-green-500 border-2 border-white" />
@@ -219,7 +219,7 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
       </div>
 
       {/* Active Chat Messages */}
-      <div className="md:col-span-2 flex flex-col h-full min-h-0">
+      <div className="md:col-span-2 flex flex-col h-full min-h-[420px] md:min-h-0">
         {!activeChat ? (
           <div className="flex-1 flex items-center justify-center text-sm text-gray-400 p-6">
             Select a conversation to view messages.
@@ -227,7 +227,7 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
         ) : (
           <>
             {/* Chat Header */}
-            <div className="p-4 border-b border-pink-100 flex items-center gap-3 bg-gradient-to-r from-pink-50/60 to-blue-50/60">
+            <div className="p-4 border-b border-blue-100 flex items-center gap-3 bg-sky-50">
               <img
                 src={activeChat.partner?.avatar?.url || DEFAULT_AVATAR}
                 alt={activeChat.partner?.name}
@@ -265,7 +265,7 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
                         className={`max-w-[75%] px-4 py-2.5 rounded-2xl text-sm shadow-sm ${
                           isMine
                             ? "bg-blue-600 text-white rounded-br-none"
-                            : "bg-white text-gray-800 border border-pink-100 rounded-bl-none"
+                            : "bg-white text-gray-800 border border-blue-100 rounded-bl-none"
                         }`}
                       >
                         <p className="break-words">{msg.text}</p>
@@ -292,19 +292,19 @@ const ChatBox = ({ currentUserId, role = "user" }) => {
             {/* Text Input */}
             <form
               onSubmit={handleSend}
-              className="p-3 border-t border-pink-100 bg-white flex items-center gap-2"
+              className="p-3 border-t border-blue-100 bg-white flex items-center gap-2"
             >
               <input
                 type="text"
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 placeholder="Type your message..."
-                className="flex-1 px-4 py-2.5 rounded-xl border border-pink-200 focus:border-blue-400 outline-none text-sm"
+                className="flex-1 px-4 py-2.5 rounded-xl border border-blue-200 focus:border-blue-400 outline-none text-sm"
               />
               <button
                 type="submit"
                 disabled={sending || !newMessage.trim()}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-blue-600 text-white font-semibold text-sm inline-flex items-center gap-1.5 hover:shadow-md transition disabled:opacity-50 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-sm inline-flex items-center gap-1.5 hover:shadow-md transition disabled:opacity-50 cursor-pointer"
               >
                 <AiOutlineSend size={16} />
                 Send

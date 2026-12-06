@@ -18,7 +18,7 @@ const DashBoardHeader = () => {
         min-h-[70px]
         bg-white
         border-b
-        border-pink-100
+        border-blue-100
         shadow-sm
         relative
         z-[60]

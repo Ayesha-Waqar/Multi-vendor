@@ -148,7 +148,7 @@ const ShowRefunds = () => {
   }));
 
   return (
-    <div style={{ width: "100%" }}>
+    <div className="w-full overflow-x-auto bg-white rounded-xl border border-blue-100 shadow-sm">
       <DataGrid
         rows={rows}
         columns={columns}

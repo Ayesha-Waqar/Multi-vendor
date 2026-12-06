@@ -1,22 +1,18 @@
 @import "tailwindcss";
 
-/* Light, funky theme matching the logo's pastel bubble-letter look:
-   soft pink + soft sky blue on white, with dark ink outlines/text. */
+/* Clean solid light-blue theme on white with dark ink text */
 @theme {
-  /* pastel fills — buttons, chips, badges, icon circles */
-  --color-brand: #FFB3CB;
-  --color-brand-dark: #FF8FAF;
-  --color-brand-light: #FFF1F5;
+  --color-brand: #93C5FD;
+  --color-brand-dark: #3B82F6;
+  --color-brand-light: #EFF6FF;
 
-  --color-accent: #9BD8FF;
-  --color-accent-dark: #6EC3FF;
-  --color-accent-light: #F0FAFF;
+  --color-accent: #BFDBFE;
+  --color-accent-dark: #60A5FA;
+  --color-accent-light: #F0F9FF;
 
-  /* saturated readable variants — links, prices, small text on white */
-  --color-brand-text: #E0417C;
-  --color-accent-text: #1878B0;
+  --color-brand-text: #1D4ED8;
+  --color-accent-text: #0369A1;
 
-  --color-ink: #23262E;
-  --color-ink-light: #4A4E58;
+  --color-ink: #1E293B;
+  --color-ink-light: #475569;
 }
-

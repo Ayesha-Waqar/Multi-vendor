@@ -52,7 +52,7 @@ const ShopProfileData = ({ shopData }) => {
             className={`shrink-0 cursor-pointer px-3 sm:px-4 py-2 rounded-lg transition-colors duration-150
               ${active === tab.id
                 ? "bg-black text-white"
-                : "bg-pink-50 text-black/60 hover:bg-pink-100"
+                : "bg-sky-50 text-black/60 hover:bg-blue-100"
               }`}
           >
             <h5 className="text-xs sm:text-sm font-medium whitespace-nowrap">
@@ -63,7 +63,7 @@ const ShopProfileData = ({ shopData }) => {
         {isOwner && (
           <div className="ml-auto shrink-0">
             <Link to="/dashboard">
-              <button className="bg-pink-500 text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2 rounded-lg shadow-sm hover:bg-pink-600 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap">
+              <button className="bg-blue-600 text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2 rounded-lg shadow-sm hover:bg-blue-600 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap">
                 Go to Dashboard
               </button>
             </Link>
@@ -102,7 +102,7 @@ const ShopProfileData = ({ shopData }) => {
         )}
 
         {active === 3 && (
-          <div className="flex items-center justify-center text-sm text-black/40 py-16 bg-pink-50/40 rounded-xl">
+          <div className="flex items-center justify-center text-sm text-black/40 py-16 bg-sky-50/40 rounded-xl">
             No reviews yet
           </div>
         )}

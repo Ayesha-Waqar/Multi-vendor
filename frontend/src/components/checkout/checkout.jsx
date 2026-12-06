@@ -253,7 +253,7 @@ const Checkout = () => {
   };
 
   const inputClass =
-    "w-full h-10 px-3 rounded-md border border-gray-300 bg-white text-sm text-gray-800 outline-none focus:border-[#f63b60] focus:ring-2 focus:ring-pink-100 transition";
+    "w-full h-10 px-3 rounded-md border border-gray-300 bg-white text-sm text-gray-800 outline-none focus:border-[#f63b60] focus:ring-2 focus:ring-blue-100 transition";
   const labelClass = "block text-sm font-medium text-gray-700 pb-1.5";
 
   const savedAddresses = user?.addresses || [];
@@ -439,8 +439,8 @@ const Checkout = () => {
                             onClick={() => applySavedAddress(addr)}
                             className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition ${
                               isSelected
-                                ? "border-[#f63b60] bg-pink-50/50"
-                                : "border-gray-200 hover:border-pink-300 bg-gray-50/50"
+                                ? "border-[#f63b60] bg-sky-50/50"
+                                : "border-gray-200 hover:border-blue-300 bg-gray-50/50"
                             }`}
                           >
                             <input
@@ -457,7 +457,7 @@ const Checkout = () => {
                                 </span>
                                 {addr.addressType?.toLowerCase() ===
                                   "default" && (
-                                  <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-pink-100 text-[#f63b60]">
+                                  <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-blue-100 text-[#f63b60]">
                                     Default
                                   </span>
                                 )}

@@ -94,7 +94,7 @@ const ProfileSideBar = ({ active, setActive, openSidebar, setOpenSidebar }) => {
               className={`flex items-center gap-4 px-4 py-3 rounded-lg cursor-pointer transition
               ${
                 active === item.id
-                  ? "bg-pink-50 text-pink-600"
+                  ? "bg-sky-50 text-blue-600"
                   : "hover:bg-gray-100 text-gray-700"
               }`}
             >

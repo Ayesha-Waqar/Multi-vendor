@@ -11,13 +11,13 @@ const Profile = () => {
     <>
       <Header />
 
-      <div className="min-h-screen bg-gradient-to-br from-pink-50 via-blue-50 to-white py-6 px-4">
+      <div className="min-h-screen bg-sky-50 py-6 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-6">
 
             {/* Sidebar */}
             <div className="w-full lg:w-[28%]">
-              <div className="bg-white border border-pink-100 rounded-3xl shadow-lg p-5 hover:shadow-xl transition-all duration-300">
+              <div className="bg-white border border-blue-100 rounded-3xl shadow-lg p-5 hover:shadow-xl transition-all duration-300">
                 <ProfileSideBar
                   active={active}
                   setActive={setActive}

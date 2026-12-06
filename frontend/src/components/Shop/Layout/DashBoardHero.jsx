@@ -56,7 +56,7 @@ const DashBoardHero = () => {
               ? "text-green-600"
               : params.value === "Refund Success"
               ? "text-blue-600"
-              : "text-pink-600"
+              : "text-blue-600"
           }`}
         >
           {params.value}
@@ -193,7 +193,7 @@ const DashBoardHero = () => {
         Latest Orders
       </h2>
 
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-xl border border-blue-100 shadow-sm overflow-x-auto">
         <DataGrid
           rows={rows}
           columns={columns}

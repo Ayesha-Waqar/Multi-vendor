@@ -105,7 +105,7 @@ const CreateEvent = () => {
                 <h2 className="text-xl font-semibold text-gray-800">Coupon Codes</h2>
                 <button
                     onClick={() => setOpen(true)}
-                    className="px-5 py-2.5 bg-pink-500 text-white font-medium rounded-lg shadow-sm hover:bg-pink-600 active:scale-95 transition-all duration-200"
+                    className="px-5 py-2.5 bg-blue-600 text-white font-medium rounded-lg shadow-sm hover:bg-blue-600 active:scale-95 transition-all duration-200"
                 >
                     Create Coupon
                 </button>
@@ -133,7 +133,7 @@ const CreateEvent = () => {
             {/* Modal overlay for creating a coupon */}
             {open && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-                    <div className="w-full max-w-md bg-white rounded-2xl shadow-lg border border-pink-100 p-6 sm:p-8 relative">
+                    <div className="w-full max-w-md bg-white rounded-2xl shadow-lg border border-blue-100 p-6 sm:p-8 relative">
                         <button
                             onClick={() => setOpen(false)}
                             className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
@@ -147,7 +147,7 @@ const CreateEvent = () => {
 
                         <form onSubmit={submitHandler} className="flex flex-col gap-5">
                             <div>
-                                <label className="block text-xs uppercase tracking-wide font-medium text-pink-500 mb-1.5">
+                                <label className="block text-xs uppercase tracking-wide font-medium text-blue-600 mb-1.5">
                                     Coupon Code Name <span className="text-red-500">*</span>
                                 </label>
                                 <input
@@ -156,12 +156,12 @@ const CreateEvent = () => {
                                     onChange={(e) => setName(e.target.value)}
                                     placeholder="Enter your coupon name..."
                                     required
-                                    className="w-full rounded-lg border border-pink-100 bg-pink-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-pink-400 focus:bg-white transition-colors duration-150"
+                                    className="w-full rounded-lg border border-blue-100 bg-sky-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-500 focus:bg-white transition-colors duration-150"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-xs uppercase tracking-wide font-medium text-pink-500 mb-1.5">
+                                <label className="block text-xs uppercase tracking-wide font-medium text-blue-600 mb-1.5">
                                     Discount Percent
                                 </label>
                                 <input
@@ -169,14 +169,14 @@ const CreateEvent = () => {
                                     value={value}
                                     onChange={(e) => setValue(e.target.value)}
                                     placeholder="0"
-                                    className="w-full rounded-lg border border-pink-100 bg-pink-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-pink-400 focus:bg-white transition-colors duration-150"
+                                    className="w-full rounded-lg border border-blue-100 bg-sky-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-500 focus:bg-white transition-colors duration-150"
                                 />
                             </div>
 
                             <button
                                 type="submit"
                                 disabled={isLoading}
-                                className="mt-2 w-full rounded-lg bg-pink-500 hover:bg-pink-600 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold py-3 transition-colors duration-150"
+                                className="mt-2 w-full rounded-lg bg-blue-600 hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold py-3 transition-colors duration-150"
                             >
                                 {isLoading ? "Creating..." : "Create"}
                             </button>

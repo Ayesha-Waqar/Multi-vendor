@@ -55,7 +55,7 @@ const ShowOrders = () => {
           className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
             params.value === "Delivered"
               ? "bg-blue-100 text-blue-700"
-              : "bg-pink-100 text-pink-700"
+              : "bg-blue-100 text-blue-700"
           }`}
         >
           {params.value}
@@ -66,7 +66,7 @@ const ShowOrders = () => {
           className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
             params.value === "Delivered"
               ? "bg-blue-100 text-blue-700"
-              : "bg-pink-100 text-pink-700"
+              : "bg-blue-100 text-blue-700"
           }`}
         >
           {params.value}
@@ -77,7 +77,7 @@ const ShowOrders = () => {
           className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
             params.value === "Delivered"
               ? "bg-blue-100 text-blue-700"
-              : "bg-pink-100 text-pink-700"
+              : "bg-blue-100 text-blue-700"
           }`}
         >
           {params.value}
@@ -129,7 +129,7 @@ const ShowOrders = () => {
     })) || [];
 
   return (
-    <div style={{ width: "100%" }}>
+    <div className="w-full overflow-x-auto bg-white rounded-xl border border-blue-100 shadow-sm">
       <DataGrid
         rows={rows}
         columns={columns}

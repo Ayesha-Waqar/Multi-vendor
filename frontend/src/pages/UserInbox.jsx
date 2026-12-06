@@ -8,7 +8,7 @@ const UserInbox = () => {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gradient-to-br from-pink-50 via-blue-50 to-white py-6 px-4">
+      <div className="min-h-screen bg-sky-50 py-6 px-4">
         <div className="max-w-6xl mx-auto">
           <ChatBox currentUserId={user?._id} role="user" />
         </div>

@@ -102,7 +102,7 @@ const CreateEvent = () => {
 
                 {/* Name */}
                 <div>
-                    <label className="block text-xs uppercase tracking-wide font-medium text-pink-500 mb-1.5">
+                    <label className="block text-xs uppercase tracking-wide font-medium text-blue-600 mb-1.5">
                         event Name <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -111,13 +111,13 @@ const CreateEvent = () => {
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Enter your event name..."
                         required
-                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-pink-300 focus:bg-white transition-colors duration-150"
+                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
                     />
                 </div>
 
                 {/* Description */}
                 <div>
-                    <label className="block text-xs uppercase tracking-wide font-medium text-pink-500 mb-1.5">
+                    <label className="block text-xs uppercase tracking-wide font-medium text-blue-600 mb-1.5">
                         Description <span className="text-red-500">*</span>
                     </label>
                     <textarea
@@ -126,7 +126,7 @@ const CreateEvent = () => {
                         placeholder="Enter your event description..."
                         required
                         rows={4}
-                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-pink-300 focus:bg-white transition-colors duration-150 resize-none"
+                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150 resize-none"
                     />
                 </div>
 
@@ -139,7 +139,7 @@ const CreateEvent = () => {
                         value={category}
                         onChange={(e) => setCategory(e.target.value)}
                         required
-                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black outline-none focus:border-pink-300 focus:bg-white transition-colors duration-150"
+                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
                     >
                         <option value="" disabled>
                             Choose a category
@@ -162,14 +162,14 @@ const CreateEvent = () => {
                         value={tags}
                         onChange={(e) => setTags(e.target.value)}
                         placeholder="Enter event tags..."
-                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-pink-300 focus:bg-white transition-colors duration-150"
+                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
                     />
                 </div>
 
                 {/* Prices */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                     <div>
-                        <label className="block text-xs uppercase tracking-wide font-medium text-pink-500 mb-1.5">
+                        <label className="block text-xs uppercase tracking-wide font-medium text-blue-600 mb-1.5">
                             Original Price
                         </label>
                         <input
@@ -177,11 +177,11 @@ const CreateEvent = () => {
                             value={originalPrice}
                             onChange={(e) => setOriginalPrice(e.target.value)}
                             placeholder="0"
-                            className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-pink-300 focus:bg-white transition-colors duration-150"
+                            className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
                         />
                     </div>
                     <div>
-                        <label className="block text-xs uppercase tracking-wide font-medium text-pink-500 mb-1.5">
+                        <label className="block text-xs uppercase tracking-wide font-medium text-blue-600 mb-1.5">
                             Discount Price <span className="text-red-500">*</span>
                         </label>
                         <input
@@ -190,7 +190,7 @@ const CreateEvent = () => {
                             onChange={(e) => setDiscountPrice(e.target.value)}
                             placeholder="0"
                             required
-                            className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-pink-300 focus:bg-white transition-colors duration-150"
+                            className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
                         />
                     </div>
                 </div>
@@ -206,7 +206,7 @@ const CreateEvent = () => {
                         onChange={(e) => setStock(e.target.value<0?  0: e.target.value)}
                         placeholder="0"
                         required
-                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-pink-300 focus:bg-white transition-colors duration-150"
+                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
                     />
                 </div>
                 {/* sold out  */}
@@ -220,7 +220,7 @@ const CreateEvent = () => {
                         onChange={(e) => setSoldOut(e.target.value<0?  0: e.target.value)}
                         placeholder="0"
                         required
-                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-pink-300 focus:bg-white transition-colors duration-150"
+                        className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black placeholder:text-black/30 outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
                     />
                 </div>
                 {/* Start & End Date */}
@@ -238,7 +238,7 @@ const CreateEvent = () => {
                             onChange={(e) => setStartDate(e.target.value)}
                             required
                              min={today}
-                            className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black outline-none focus:border-pink-300 focus:bg-white transition-colors duration-150"
+                            className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
                         />
                     </div>
 
@@ -254,7 +254,7 @@ const CreateEvent = () => {
                             onChange={(e) => setEndDate(e.target.value)}
                             required
                             min={startDate || today}
-                            className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black outline-none focus:border-pink-300 focus:bg-white transition-colors duration-150"
+                            className="w-full rounded-lg border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-sm text-black outline-none focus:border-blue-300 focus:bg-white transition-colors duration-150"
                         />
                     </div>
 

@@ -27,7 +27,7 @@ const ForgotPasswordPage = ({ isSeller = false }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-brand-light via-white to-accent-light flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-sky-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto w-full sm:max-w-md">
         <h2 className="mt-6 text-center text-2xl sm:text-3xl font-extrabold text-gray-900">
           {isSeller ? "Seller Forgot Password" : "Forgot Password"}
@@ -78,7 +78,7 @@ const ForgotPasswordPage = ({ isSeller = false }) => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-blue-600 text-white font-semibold text-sm shadow-md hover:shadow-lg transition disabled:opacity-50 cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-blue-600 text-white font-semibold text-sm shadow-md hover:shadow-lg transition disabled:opacity-50 cursor-pointer"
               >
                 {loading ? "Sending..." : "Send Verification Link"}
               </button>

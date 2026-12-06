@@ -129,13 +129,13 @@ const SingleCart = ({ item, onUpdateQuantity, onRemove, onCloseCart }) => {
   }, [item]);
 
   return (
-    <div className="relative flex gap-4 border border-pink-100 rounded-xl p-3 bg-white shadow-sm hover:shadow-md transition">
+    <div className="relative flex gap-4 border border-blue-100 rounded-xl p-3 bg-white shadow-sm hover:shadow-md transition">
       {/* Direct Remove Button */}
       <button
         type="button"
         onClick={() => onRemove(item)}
         aria-label="Remove item"
-        className="absolute top-2 right-2 w-7 h-7 rounded-full bg-pink-50 hover:bg-red-500 hover:text-white transition flex items-center justify-center text-gray-400"
+        className="absolute top-2 right-2 w-7 h-7 rounded-full bg-sky-50 hover:bg-red-500 hover:text-white transition flex items-center justify-center text-gray-400"
       >
         <AiOutlineClose size={14} />
       </button>
@@ -196,7 +196,7 @@ const SingleCart = ({ item, onUpdateQuantity, onRemove, onCloseCart }) => {
             type="button"
             onClick={() => onUpdateQuantity(item, quantity - 1)}
             aria-label="Decrease quantity"
-            className="w-7 h-7 rounded border border-pink-200 hover:bg-pink-100 flex items-center justify-center text-gray-700 transition"
+            className="w-7 h-7 rounded border border-blue-200 hover:bg-blue-100 flex items-center justify-center text-gray-700 transition"
           >
             <AiOutlineMinus size={12} />
           </button>
@@ -354,9 +354,9 @@ const Cart = ({ setOpenCart }) => {
       />
 
       {/* Drawer */}
-      <div className="fixed top-0 right-0 h-screen w-full sm:w-[420px] bg-gradient-to-b from-pink-50 via-white to-blue-50 shadow-2xl z-50 flex flex-col animate-[slideIn_.3s_ease]">
+      <div className="fixed top-0 right-0 h-screen w-full sm:w-[420px] bg-sky-50 shadow-2xl z-50 flex flex-col animate-[slideIn_.3s_ease]">
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-pink-200 bg-white">
+        <div className="flex items-center justify-between p-5 border-b border-blue-200 bg-white">
           <div className="flex items-center gap-2">
             <IoBagHandleOutline size={22} className="text-blue-500" />
             <h2 className="text-lg font-bold text-blue-500">
@@ -431,7 +431,7 @@ const Cart = ({ setOpenCart }) => {
               <button
                 type="button"
                 onClick={() => goTo("/products")}
-                className="w-full mt-2.5 border border-pink-300 text-gray-700 py-2.5 rounded-lg font-medium hover:bg-pink-50 transition"
+                className="w-full mt-2.5 border border-blue-300 text-gray-700 py-2.5 rounded-lg font-medium hover:bg-sky-50 transition"
               >
                 Continue Shopping
               </button>

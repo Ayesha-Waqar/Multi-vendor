@@ -15,7 +15,7 @@ import logo from "../../assets/logo.png";
 
 const Footer = () => {
   return (
-    <footer className="bg-gradient-to-r from-pink-50 via-white to-blue-50 border-t border-pink-100">
+    <footer className="bg-sky-50 border-t border-blue-100">
       {/* Newsletter */}
       <div className="max-w-7xl mx-auto px-6 py-12 flex flex-col lg:flex-row items-center justify-between gap-8">
         <div className="text-center lg:text-left">
@@ -31,17 +31,17 @@ const Footer = () => {
           <input
             type="email"
             placeholder="Enter your email"
-            className="w-full sm:w-80 rounded-xl border border-blue-200 bg-white px-4 py-3 outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200 transition"
+            className="w-full sm:w-80 rounded-xl border border-blue-200 bg-white px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 transition"
           />
 
-          <button className="bg-pink-500 hover:bg-pink-600 text-white font-semibold px-7 py-3 rounded-xl transition duration-300">
+          <button className="bg-blue-600 hover:bg-blue-600 text-white font-semibold px-7 py-3 rounded-xl transition duration-300">
             Subscribe
           </button>
         </div>
       </div>
 
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 border-t border-pink-100">
+      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 border-t border-blue-100">
         {/* Logo & About */}
         <div>
           <img
@@ -73,7 +73,7 @@ const Footer = () => {
             <a href="#">
               <AiOutlineInstagram
                 size={24}
-                className="hover:text-pink-500 transition cursor-pointer"
+                className="hover:text-blue-600 transition cursor-pointer"
               />
             </a>
 
@@ -97,7 +97,7 @@ const Footer = () => {
               <li key={item.name}>
                 <Link
                   to={item.link}
-                  className="text-gray-600 hover:text-pink-500 transition"
+                  className="text-gray-600 hover:text-blue-600 transition"
                 >
                   {item.name}
                 </Link>
@@ -117,7 +117,7 @@ const Footer = () => {
               <li key={item.name}>
                 <Link
                   to={item.link}
-                  className="text-gray-600 hover:text-pink-500 transition"
+                  className="text-gray-600 hover:text-blue-600 transition"
                 >
                   {item.name}
                 </Link>
@@ -137,7 +137,7 @@ const Footer = () => {
               <li key={item.name}>
                 <Link
                   to={item.link}
-                  className="text-gray-600 hover:text-pink-500 transition"
+                  className="text-gray-600 hover:text-blue-600 transition"
                 >
                   {item.name}
                 </Link>
@@ -148,7 +148,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom */}
-      <div className="border-t border-pink-100">
+      <div className="border-t border-blue-100">
         <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 text-sm text-center md:text-left">
             © {new Date().getFullYear()}{" "}
@@ -161,21 +161,21 @@ const Footer = () => {
           <div className="flex flex-wrap justify-center gap-6 text-sm">
             <Link
               to="/privacy-policy"
-              className="text-gray-600 hover:text-pink-500 transition"
+              className="text-gray-600 hover:text-blue-600 transition"
             >
               Privacy Policy
             </Link>
 
             <Link
               to="/terms"
-              className="text-gray-600 hover:text-pink-500 transition"
+              className="text-gray-600 hover:text-blue-600 transition"
             >
               Terms & Conditions
             </Link>
 
             <Link
               to="/contact"
-              className="text-gray-600 hover:text-pink-500 transition"
+              className="text-gray-600 hover:text-blue-600 transition"
             >
               Contact Us
             </Link>

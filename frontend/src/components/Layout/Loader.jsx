@@ -6,7 +6,7 @@ const Lottie = LottiePackage.default;
 
 const Loader = () => {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-50 via-white to-blue-50">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-sky-50">
       <Lottie
         animationData={animationData}
         loop
